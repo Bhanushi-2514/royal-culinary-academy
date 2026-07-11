@@ -245,7 +245,7 @@ Through this project, I strengthened my skills in:
 
 ## **Bhanushi**
 
-**Frontend Developer • Python Developer • Django Learner • Data Analyst**
+MIS Executive • Frontend Developer • Python Developer • Data Analyst
 
 ### GitHub
 
