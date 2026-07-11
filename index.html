@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Royal Culinary Academy</title>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive .css" />
+    <link rel="stylesheet" href="./css/model.css" />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- ================= NAVBAR ================= -->
+    <header class="header">
+      <nav class="navbar container">
+        <div class="logo">
+          <img src="images/logo.png" alt="Royal Culinary Academy Logo" />
+          <span>Royal Culinary Academy</span>
+        </div>
+
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#placement">Placement</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+
+        <div id="authArea">
+          <button class="signup-btn" id="openPopup">Sign Up</button>
+        </div>
+
+        <div class="menu-toggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero" id="home">
+      <div class="hero-content container">
+        <div class="hero-text">
+          <h1>Become a Professional Chef with Royal Culinary Academy</h1>
+          <p>
+            Learn Indian, Chinese, Italian & Continental cuisines from expert
+            chefs. Get hands-on training and 100% placement support.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#courses" class="btn primary-btn">Explore Courses</a>
+            <a href="#" class="btn secondary-btn">Apply Now</a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img src="images/chef-kitchen.jpg" alt="Chef Training" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT SECTION ================= -->
+    <section class="about section-padding" id="about">
+      <div class="container about-wrapper">
+        <div class="about-image">
+          <img src="images/classroom.jpg" alt="Classroom Training" />
+        </div>
+
+        <div class="about-text">
+          <h2>About Royal Culinary Academy</h2>
+
+          <p>
+            Royal Culinary Academy is a trusted institute for students who want
+            to build a career in hotel management and cooking. We provide
+            professional training in culinary arts and hospitality with
+            practical learning and expert guidance.
+          </p>
+
+          <p>
+            Our academy offers courses in Indian, Italian, Chinese, and
+            Continental vegetarian cuisines. Students learn cooking skills,
+            kitchen management, food presentation, and hotel service in a modern
+            learning environment.
+          </p>
+
+          <p>
+            We focus on practical training so students gain real experience and
+            confidence. Our experienced chefs and trainers help every student
+            improve their skills and prepare for future jobs.
+          </p>
+
+          <p>
+            Royal Culinary Academy also supports students with certification,
+            internship guidance, and placement opportunities in hotels,
+            restaurants, cafes, and other hospitality industries.
+          </p>
+
+          <p>
+            If you dream of becoming a chef, hotel manager, or starting your own
+            food business, Royal Culinary Academy is the right place to begin
+            your journey.
+          </p>
+
+          <a href="#" class="btn primary-btn">Know More</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COURSES SECTION ================= -->
+    <section class="courses section-padding" id="courses">
+      <div class="container">
+        <div class="section-title">
+          <h2>Popular Courses</h2>
+          <p>Choose the best course and start your culinary journey.</p>
+        </div>
+
+        <div class="course-grid">
+          <!-- Indian -->
+          <div class="course-card">
+            <img src="images/indian-course.jfif" alt="Indian Cuisine" />
+            <h3>Indian Cuisine</h3>
+            <p>Master traditional and modern Indian dishes.</p>
+
+            <div class="course-btns">
+              <a href="./courses.html" class="card-btn primary-course-btn"
+                >Explore</a
+              >
+              <a
+                href="courses.html#indian"
+                class="card-btn secondary-course-btn"
+                >Read More</a
+              >
+            </div>
+          </div>
+
+          <!-- Chinese -->
+          <div class="course-card">
+            <img src="images/chinese-course.jpg" alt="Chinese Cuisine" />
+            <h3>Chinese Cuisine</h3>
+            <p>Learn authentic Chinese sauces, noodles & wok skills.</p>
+
+            <div class="course-btns">
+              <a href="courses.html" class="card-btn primary-course-btn"
+                >Explore</a
+              >
+              <a
+                href="courses.html#chinese"
+                class="card-btn secondary-course-btn"
+                >Read More</a
+              >
+            </div>
+          </div>
+
+          <!-- Italian -->
+          <div class="course-card">
+            <img src="images/italian-course.jpg" alt="Italian Cuisine" />
+            <h3>Italian Cuisine</h3>
+            <p>Pizza, pasta, risotto and premium Italian recipes.</p>
+
+            <div class="course-btns">
+              <a href="courses.html" class="card-btn primary-course-btn"
+                >Explore</a
+              >
+              <a
+                href="courses.html#italian"
+                class="card-btn secondary-course-btn"
+                >Read More</a
+              >
+            </div>
+          </div>
+
+          <!-- Continental -->
+          <div class="course-card">
+            <img
+              src="images/contential-course.jfif"
+              alt="Continental Cuisine"
+            />
+            <h3>Continental Cuisine</h3>
+            <p>Learn modern plating and international dishes.</p>
+
+            <div class="course-btns">
+              <a href="courses.html" class="card-btn primary-course-btn"
+                >Explore</a
+              >
+              <a
+                href="courses.html#continental"
+                class="card-btn secondary-course-btn"
+                >Read More</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PREMIUM TRAINING SECTION ================= -->
+    <section class="training section-padding" id="training">
+      <div class="container training-wrapper">
+        <!-- Left Content -->
+        <div class="training-content">
+          <span class="training-tag">Practical Learning Experience</span>
+
+          <h2>Master Real Kitchen Skills with Practical Training</h2>
+
+          <p>
+            Learn inside professional kitchen labs with expert chef mentors.
+            Practice real cooking methods, plating, hygiene standards, bakery,
+            knife handling and live service operations.
+          </p>
+
+          <!-- Features -->
+          <div class="training-points">
+            <div class="train-point">
+              <i class="fas fa-utensils"></i>
+              <span>Live Kitchen Labs</span>
+            </div>
+
+            <div class="train-point">
+              <i class="fas fa-user-tie"></i>
+              <span>Expert Chef Trainers</span>
+            </div>
+
+            <div class="train-point">
+              <i class="fas fa-birthday-cake"></i>
+              <span>Bakery Practice</span>
+            </div>
+
+            <div class="train-point">
+              <i class="fas fa-clipboard-check"></i>
+              <span>Food Hygiene Training</span>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div class="training-stats">
+            <div class="train-stat">
+              <h3>30+</h3>
+              <p>Kitchen Stations</p>
+            </div>
+
+            <div class="train-stat">
+              <h3>10K+</h3>
+              <p>Recipes Practiced</p>
+            </div>
+
+            <div class="train-stat">
+              <h3>6000+</h3>
+              <p>Training Hours</p>
+            </div>
+          </div>
+
+          <a href="#" class="btn primary-btn">Join Practical Classes</a>
+        </div>
+
+        <!-- Right Image -->
+        <div class="training-image-wrap">
+          <div class="image-frame"></div>
+
+          <div class="training-image">
+            <img src="images/studenrts-training.jpg" alt="Students Training" />
+            <span class="img-badge">Live Kitchen Training</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ULTRA PREMIUM PLACEMENT SECTION ================= -->
+    <section class="placement section-padding" id="placement">
+      <div class="container placement-wrapper">
+        <!-- Left Side -->
+        <div class="placement-image">
+          <img src="images/placement.jfif" alt="Placement Support" />
+        </div>
+
+        <!-- Right Side -->
+        <div class="placement-content">
+          <span class="placement-tag">Global Career Support</span>
+
+          <h2>100% Placement Assistance in India & Overseas</h2>
+
+          <p>
+            Royal Culinary Academy prepares students for successful careers in
+            luxury hotels, restaurants, cruise lines, cafés and international
+            hospitality brands. We support students with training, interviews
+            and career guidance.
+          </p>
+
+          <!-- Benefits -->
+          <div class="placement-points">
+            <div class="point">
+              <i class="fas fa-file-alt"></i> Resume Building
+            </div>
+            <div class="point">
+              <i class="fas fa-user-tie"></i> Interview Training
+            </div>
+            <div class="point">
+              <i class="fas fa-briefcase"></i> Internship Support
+            </div>
+            <div class="point">
+              <i class="fas fa-globe"></i> Overseas Opportunities
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div class="stats">
+            <div class="stat-box">
+              <i class="fas fa-user-graduate"></i>
+              <h3>5000+</h3>
+              <p>Students Placed</p>
+            </div>
+
+            <div class="stat-box">
+              <i class="fas fa-hotel"></i>
+              <h3>120+</h3>
+              <p>Hiring Partners</p>
+            </div>
+
+            <div class="stat-box">
+              <i class="fas fa-award"></i>
+              <h3>10+</h3>
+              <p>Years Experience</p>
+            </div>
+          </div>
+
+          <!-- Hiring Partners -->
+          <div class="brands">
+            <span>Taj</span>
+            <span>Marriott</span>
+            <span>Hyatt</span>
+            <span>Radisson</span>
+            <span>Oberoi</span>
+            <span>Hilton</span>
+            <span>Novotel</span>
+            <span>ITC</span>
+            <span>Dubai Hotels</span>
+            <span>Singapore Resorts</span>
+          </div>
+
+          <a href="#" class="btn primary-btn">Apply for Placement</a>
+        </div>
+      </div>
+    </section>
+    <!-- ================= REVIEWS SECTION ================= -->
+    <section class="reviews section-padding" id="reviews">
+      <div class="container">
+        <div class="section-title">
+          <h2>Student Reviews</h2>
+          <p>What our students say about us.</p>
+        </div>
+
+        <div class="review-slider">
+          <div class="review-track">
+            <!-- Review 1 -->
+            <div class="review-card">
+              <img src="images/student-man.jfif" alt="Rahul Sharma" />
+              <div class="stars">★★★★★</div>
+              <p>
+                Royal Culinary Academy helped me improve my cooking skills and
+                confidence. I got placement in a 5-star hotel after course
+                completion.
+              </p>
+              <h4>Rahul Sharma</h4>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="review-card">
+              <img src="images/stuent-chef-fe.webp" alt="Simran Kaur" />
+              <div class="stars">★★★★★</div>
+              <p>
+                Best academy for beginners. Trainers are friendly, practical
+                classes are excellent, and the environment is very professional.
+              </p>
+              <h4>Simran Kaur</h4>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="review-card">
+              <img src="images/student-man.jpg" alt="Abhimaan Singh" />
+              <div class="stars">★★★★</div>
+              <p>
+                I joined for Continental Cuisine course. Labs are modern and
+                chefs teach with real industry experience.
+              </p>
+              <h4>Arjun Mehta</h4>
+            </div>
+
+            <!-- Review 4 -->
+            <div class="review-card">
+              <img src="images/student4.jpg" alt="Priya Verma" />
+              <div class="stars">★★★★★</div>
+              <p>
+                Amazing learning environment. I learned bakery basics, food
+                presentation, and gained great confidence.
+              </p>
+              <h4>Priya Verma</h4>
+            </div>
+
+            <!-- Review 5 -->
+            <div class="review-card">
+              <img src="images/student5.jfif" alt="Aman Singh" />
+              <div class="stars">★★★★★</div>
+              <p>
+                After completing training here, I started my own café business.
+                Great mentors and useful guidance.
+              </p>
+              <h4>Aman Singh</h4>
+            </div>
+
+            <!-- Duplicate for smooth infinite scroll -->
+
+            <div class="review-card">
+              <img src="images/student-man.jfif" alt="Rahul Sharma" />
+              <div class="stars">★★★★★</div>
+              <p>
+                Royal Culinary Academy helped me improve my cooking skills and
+                confidence. I got placement in a 5-star hotel after course
+                completion.
+              </p>
+              <h4>Rahul Sharma</h4>
+            </div>
+
+            <div class="review-card">
+              <img src="images/stuent-chef-fe.webp" alt="Raj Kaur" />
+              <div class="stars">★★★★★</div>
+              <p>
+                Best academy for beginners. Trainers are friendly, practical
+                classes are excellent, and the environment is very professional.
+              </p>
+              <h4>Simran Kaur</h4>
+            </div>
+
+            <div class="review-card">
+              <img src="images/student-man.jpg" alt="Arjun Mehta" />
+              <div class="stars">★★★★★</div>
+              <p>
+                I joined for Continental Cuisine course. Labs are modern and
+                chefs teach with real industry experience.
+              </p>
+              <h4>Arjun Mehta</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+      <div class="container footer-wrapper">
+        <div class="footer-box">
+          <h3>Royal Culinary Academy</h3>
+          <p>Your gateway to professional chef careers.</p>
+        </div>
+
+        <div class="footer-box">
+          <h3>Quick Links</h3>
+          <a href="#">Home</a>
+          <a href="#">Courses</a>
+          <a href="#">Placement</a>
+          <a href="#">Contact</a>
+        </div>
+
+        <div class="footer-box">
+          <h3>Contact</h3>
+          <p>Email: info@royalacademy.com</p>
+          <p>Phone: +91 98765 43210</p>
+        </div>
+      </div>
+
+      <p class="copyright">
+        © 2026 Royal Culinary Academy. All Rights Reserved.
+      </p>
+    </footer>
+
+    <!-- ================= SIGNUP MODAL ================= -->
+    <div class="signup-modal" id="signupModal">
+      <!-- Overlay -->
+      <div class="signup-overlay" id="signupOverlay"></div>
+
+      <!-- Particles -->
+      <div class="signup-particles">
+        <span class="p p1"></span>
+        <span class="p p2"></span>
+        <span class="p p3"></span>
+        <span class="p p4"></span>
+        <span class="p p5"></span>
+        <span class="p p6"></span>
+        <span class="p p7"></span>
+        <span class="p p8"></span>
+      </div>
+
+      <!-- Modal Card -->
+      <div class="signup-card">
+        <!-- Close Button -->
+        <span class="close-btn" id="closeSignup">&times;</span>
+
+        <!-- Heading -->
+        <h2>Create Account</h2>
+        <p class="signup-subtext">
+          Join Royal Culinary Academy and start your journey
+        </p>
+
+        <form id="signupForm">
+          <!-- FIRST NAME -->
+          <div class="form-group">
+            <i class="fas fa-user"></i>
+            <input
+              type="text"
+              id="firstName"
+              placeholder="First Name"
+              required
+            />
+            <i class="fas fa-user right-icon"></i>
+          </div>
+
+          <!-- LAST NAME -->
+          <div class="form-group">
+            <i class="fas fa-user"></i>
+            <input type="text" id="lastName" placeholder="Last Name" required />
+            <i class="fas fa-user right-icon"></i>
+          </div>
+
+          <!-- EMAIL -->
+          <div class="form-group">
+            <i class="fas fa-envelope"></i>
+            <input
+              type="email"
+              id="email"
+              placeholder="Enter your email address"
+              required
+            />
+            <i class="fas fa-envelope right-icon"></i>
+          </div>
+
+          <!-- PASSWORD -->
+          <div class="form-group">
+            <i class="fas fa-lock"></i>
+            <input
+              type="password"
+              id="password"
+              placeholder="Create a strong password"
+              required
+            />
+            <i class="fas fa-eye right-icon" id="togglePassword"></i>
+          </div>
+
+          <!-- PASSWORD STRENGTH -->
+          <div class="password-strength">
+            <span class="weak"></span>
+            <span class="medium"></span>
+            <span class="strong"></span>
+          </div>
+
+          <!-- BUTTON -->
+          <button type="submit">
+            <i class="fas fa-user-plus"></i> Register
+          </button>
+        </form>
+
+        <!-- LOGIN LINK -->
+        <p class="signup-footer">
+          Already have an account?
+          <span>Login</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- ================= PROFILE PANEL ================= -->
+    <div class="profile-panel-overlay" id="profilePanelOverlay"></div>
+    <div class="profile-panel" id="profilePanel">
+      <span class="close-btn profile-close" id="closeProfilePanel"
+        >&times;</span
+      >
+
+      <div class="profile-panel-header">
+        <div class="profile-avatar">
+          <i class="fas fa-user"></i>
+        </div>
+        <h3 id="profileName">John Smith</h3>
+        <p id="profileId">Student ID RCA1025</p>
+      </div>
+
+      <ul class="profile-panel-menu">
+        <li id="dashboardMenuItem" style="cursor: pointer">
+          <i class="fas fa-th-large"></i>
+          <span>Dashboard</span>
+        </li>
+        <li>
+          <i class="fas fa-book"></i>
+          <span>My Courses</span>
+        </li>
+        <li>
+          <i class="fas fa-tasks"></i>
+          <span>Assessments</span>
+        </li>
+        <li>
+          <i class="fas fa-certificate"></i>
+          <span>Certificates</span>
+        </li>
+        <li id="logoutBtn" class="logout-item">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- JS Files -->
+    <script src="js/script.js"></script>
+    <script src="../js/model.js"></script>
+    <script src="js/sound.js"></script>
+  </body>
+</html>

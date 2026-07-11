@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assessment | Royal Culinary Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/quiz.css" />
+    <style>
+      /* ── Wrong-answer review section (add to quiz.css if you prefer) ── */
+      .result-review-toggle-wrap {
+        margin: 18px 0;
+        text-align: left;
+      }
+      .result-review-toggle {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: rgba(30, 46, 84, 0.06);
+        border: 1px solid rgba(30, 46, 84, 0.15);
+        border-radius: 12px;
+        padding: 12px 16px;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        color: #1e2e54;
+        transition: background 0.2s ease;
+      }
+      .result-review-toggle:hover {
+        background: rgba(30, 46, 84, 0.1);
+      }
+      .result-review-toggle span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .result-review-chevron {
+        transition: transform 0.3s ease;
+      }
+      .result-review-toggle.open .result-review-chevron {
+        transform: rotate(180deg);
+      }
+
+      .result-review-panel {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.4s ease,
+          opacity 0.3s ease,
+          margin-top 0.3s ease;
+      }
+      .result-review-panel.open {
+        max-height: 3000px;
+        opacity: 1;
+        margin-top: 12px;
+      }
+
+      .result-review-item {
+        background: #fff;
+        border: 1px solid rgba(30, 46, 84, 0.12);
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin-bottom: 10px;
+        opacity: 0;
+        transform: translateY(6px);
+        animation: reviewItemIn 0.35s ease forwards;
+      }
+      @keyframes reviewItemIn {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .result-review-qnum {
+        font-size: 11px;
+        font-weight: 700;
+        color: #b08d57;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+      }
+      .result-review-qtext {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1e2e54;
+        margin-bottom: 8px;
+        line-height: 1.4;
+      }
+      .result-review-answer-row {
+        font-size: 13px;
+        margin-bottom: 3px;
+        color: #333;
+      }
+      .result-review-your-ans {
+        color: #b23a3a;
+        font-weight: 600;
+      }
+      .result-review-correct-ans {
+        color: #2e7d4f;
+        font-weight: 600;
+      }
+      .result-review-explain {
+        font-size: 13px;
+        color: #555;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px dashed rgba(30, 46, 84, 0.15);
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- TOP STRIP -->
+    <div class="quiz-topstrip">
+      <div class="quiz-brand">
+        <div class="quiz-brand-icon">🍳</div>
+        Royal Culinary Academy — Assessment
+      </div>
+      <a href="dashboard.html" class="quiz-exit">
+        <i class="fa-solid fa-xmark"></i> Exit Assessment
+      </a>
+    </div>
+
+    <!-- ===================== SCREEN 0: ACCESS DENIED ===================== -->
+    <div class="screen" id="screenDenied">
+      <div class="access-denied">
+        <i class="fa-solid fa-lock"></i>
+        <h3 id="deniedTitle">Access Denied</h3>
+        <p id="deniedReason">
+          You need to be enrolled and logged in to access this assessment.
+        </p>
+        <a href="dashboard.html"
+          ><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a
+        >
+      </div>
+    </div>
+
+    <!-- ===================== SCREEN 1: DETAILS PAGE ===================== -->
+    <div class="screen" id="screenDetails">
+      <div class="details-header">
+        <div class="details-eyebrow">Assessment Center</div>
+        <div class="details-title" id="detailsQuizTitle">
+          Quiz 1 — History & Origins
+        </div>
+        <div class="details-sub">
+          Please review the instructions carefully before starting
+        </div>
+      </div>
+
+      <div class="details-grid">
+        <!-- Instructions -->
+        <div class="instructions-card">
+          <div class="instructions-title">
+            <i class="fa-solid fa-circle-info"></i> Assessment Instructions
+          </div>
+
+          <div class="instructions-list" id="instructionsList">
+            <div class="instruction-row">
+              <div class="instruction-icon">
+                <i class="fa-solid fa-list-ol"></i>
+              </div>
+              <div class="instruction-text">
+                <div class="instruction-label">Total Questions</div>
+                <div class="instruction-value">10</div>
+              </div>
+            </div>
+            <div class="instruction-row">
+              <div class="instruction-icon">
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <div class="instruction-text">
+                <div class="instruction-label">Total Marks</div>
+                <div class="instruction-value">100</div>
+              </div>
+            </div>
+            <div class="instruction-row">
+              <div class="instruction-icon">
+                <i class="fa-solid fa-list-check"></i>
+              </div>
+              <div class="instruction-text">
+                <div class="instruction-label">Question Type</div>
+                <div class="instruction-value">Multiple Choice Questions</div>
+              </div>
+            </div>
+            <div class="instruction-row">
+              <div class="instruction-icon">
+                <i class="fa-solid fa-clock"></i>
+              </div>
+              <div class="instruction-text">
+                <div class="instruction-label">Time Limit</div>
+                <div class="instruction-value">11 Minutes</div>
+              </div>
+            </div>
+            <div class="instruction-row">
+              <div class="instruction-icon">
+                <i class="fa-solid fa-rotate-right"></i>
+              </div>
+              <div class="instruction-text">
+                <div class="instruction-label">Attempts Allowed</div>
+                <div class="instruction-value">2</div>
+              </div>
+            </div>
+            <div class="instruction-row">
+              <div class="instruction-icon">
+                <i class="fa-solid fa-check-double"></i>
+              </div>
+              <div class="instruction-text">
+                <div class="instruction-label">Passing Score</div>
+                <div class="instruction-value">60%</div>
+              </div>
+            </div>
+            <div class="instruction-row">
+              <div class="instruction-icon">
+                <i class="fa-solid fa-circle-minus"></i>
+              </div>
+              <div class="instruction-text">
+                <div class="instruction-label">Negative Marking</div>
+                <div class="instruction-value">No</div>
+              </div>
+            </div>
+            <div class="instruction-row">
+              <div class="instruction-icon">
+                <i class="fa-solid fa-hourglass-end"></i>
+              </div>
+              <div class="instruction-text">
+                <div class="instruction-label">Time Expiry</div>
+                <div class="instruction-value">
+                  Auto-submit when the timer ends
+                </div>
+              </div>
+            </div>
+            <div class="instruction-row">
+              <div class="instruction-icon">
+                <i class="fa-solid fa-ban"></i>
+              </div>
+              <div class="instruction-text">
+                <div class="instruction-label">Browser Refresh</div>
+                <div class="instruction-value">
+                  Not allowed — will end the attempt
+                </div>
+              </div>
+            </div>
+            <div class="instruction-row">
+              <div class="instruction-icon">
+                <i class="fa-solid fa-eye-slash"></i>
+              </div>
+              <div class="instruction-text">
+                <div class="instruction-label">Tab Switching</div>
+                <div class="instruction-value">
+                  Not allowed — may be flagged or auto-submitted
+                </div>
+              </div>
+            </div>
+            <div class="instruction-row">
+              <div class="instruction-icon">
+                <i class="fa-solid fa-arrows-left-right"></i>
+              </div>
+              <div class="instruction-text">
+                <div class="instruction-label">Navigation</div>
+                <div class="instruction-value">
+                  You can move between questions before final submission
+                </div>
+              </div>
+            </div>
+            <div class="instruction-row">
+              <div class="instruction-icon">
+                <i class="fa-solid fa-wifi"></i>
+              </div>
+              <div class="instruction-text">
+                <div class="instruction-label">Internet Connection</div>
+                <div class="instruction-value">
+                  A stable connection is required before starting
+                </div>
+              </div>
+            </div>
+            <div class="instruction-row">
+              <div class="instruction-icon">
+                <i class="fa-solid fa-laptop"></i>
+              </div>
+              <div class="instruction-text">
+                <div class="instruction-label">Recommended Device</div>
+                <div class="instruction-value">
+                  Laptop or desktop for the best experience
+                </div>
+              </div>
+            </div>
+            <div class="instruction-row">
+              <div class="instruction-icon">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <div class="instruction-text">
+                <div class="instruction-label">Results</div>
+                <div class="instruction-value">
+                  Displayed immediately after submission
+                </div>
+              </div>
+            </div>
+            <div class="instruction-row">
+              <div class="instruction-icon">
+                <i class="fa-solid fa-volume-xmark"></i>
+              </div>
+              <div class="instruction-text">
+                <div class="instruction-label">Environment</div>
+                <div class="instruction-value">
+                  Attempt in a quiet, distraction-free space
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Candidate info -->
+        <div class="candidate-card">
+          <div class="candidate-title">Candidate Information</div>
+          <div class="candidate-avatar" id="candidateAvatar">S</div>
+          <div class="candidate-name" id="candidateName">Student Name</div>
+
+          <div class="candidate-field">
+            <span>Student ID</span><span id="candidateId">—</span>
+          </div>
+          <div class="candidate-field">
+            <span>Course</span><span id="candidateCourse">—</span>
+          </div>
+          <div class="candidate-field">
+            <span>Quiz</span><span id="candidateQuizName">—</span>
+          </div>
+
+          <div class="attempts-badge">
+            <div class="attempts-badge-num" id="attemptsRemaining">2</div>
+            <div class="attempts-badge-label">Attempts Remaining</div>
+          </div>
+
+          <label class="confirm-checkbox-row" for="instructionsConfirmCheckbox">
+            <input type="checkbox" id="instructionsConfirmCheckbox" />
+            <span>I have read and understood all instructions clearly.</span>
+          </label>
+
+          <button class="start-quiz-btn locked" id="startQuizBtn" disabled>
+            <i class="fa-solid fa-rocket"></i> Start Assessment
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== LOADING OVERLAY ===================== -->
+    <div class="quiz-loading-overlay" id="quizLoadingOverlay">
+      <div class="quiz-loading-box">
+        <div class="quiz-spinner"></div>
+        <div class="quiz-loading-text">Preparing your assessment…</div>
+      </div>
+    </div>
+
+    <!-- ===================== CAMERA PERMISSION MODAL ===================== -->
+    <div class="camera-modal-overlay" id="cameraModalOverlay">
+      <div class="camera-modal-box">
+        <div class="camera-modal-icon"><i class="fa-solid fa-video"></i></div>
+        <h3>Camera Access Required</h3>
+        <p>
+          Please allow camera access to start your quiz. Camera access is
+          required for assessment verification.
+        </p>
+        <div class="camera-modal-actions">
+          <button class="camera-btn camera-btn-deny" id="cameraDenyBtn">
+            Deny
+          </button>
+          <button class="camera-btn camera-btn-allow" id="cameraAllowBtn">
+            <i class="fa-solid fa-check"></i> Allow
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== SCREEN 2: QUIZ INTERFACE ===================== -->
+    <div class="screen" id="screenQuiz">
+      <!-- Top bar -->
+      <div class="quiz-topbar">
+        <div class="quiz-topbar-left">
+          <div class="quiz-name" id="quizInterfaceName">
+            Quiz 1 — History & Origins
+          </div>
+          <div class="quiz-student-line">
+            Student: <span id="quizStudentName">—</span>
+          </div>
+        </div>
+        <div class="quiz-topbar-right">
+          <div class="attempt-pill" id="quizAttemptPill">Attempt 1 of 2</div>
+          <div class="timer-pill" id="quizTimerPill">
+            <i class="fa-solid fa-stopwatch"></i>
+            <span id="quizTimerText">20:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-body-grid">
+        <!-- Question card -->
+        <div class="question-card">
+          <div class="question-progress" id="questionProgress">
+            Question 1 of 10
+          </div>
+          <div class="question-text" id="questionText">Loading question...</div>
+          <div class="option-list" id="optionList"></div>
+
+          <div class="question-nav-buttons">
+            <button class="qnav-btn qnav-prev" id="prevBtn">
+              <i class="fa-solid fa-arrow-left"></i> Previous
+            </button>
+            <button class="qnav-btn qnav-next" id="nextBtn">
+              Next <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <button
+              class="qnav-btn qnav-review"
+              id="reviewBtn"
+              style="display: none"
+            >
+              Review & Submit <i class="fa-solid fa-clipboard-check"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigator -->
+        <div class="navigator-card">
+          <div class="navigator-title">Question Navigator</div>
+          <div class="nav-grid" id="navGrid"></div>
+          <div class="nav-legend">
+            <div class="legend-row">
+              <div class="legend-dot" style="background: #f1f3f7"></div>
+              Not Visited
+            </div>
+            <div class="legend-row">
+              <div class="legend-dot" style="background: #1e2e54"></div>
+              Current
+            </div>
+            <div class="legend-row">
+              <div class="legend-dot" style="background: #00614c"></div>
+              Answered
+            </div>
+            <div class="legend-row">
+              <div class="legend-dot" style="background: #efb48c"></div>
+              Visited, Not Answered
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== SCREEN 3: REVIEW PAGE ===================== -->
+    <div class="screen" id="screenReview">
+      <div class="review-header">
+        <div class="details-eyebrow">Before You Submit</div>
+        <div class="details-title">Review Your Answers</div>
+      </div>
+
+      <div class="review-warning" id="reviewWarning">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span id="reviewWarningText">3 Questions Unanswered</span>
+      </div>
+
+      <div class="review-grid" id="reviewGrid"></div>
+
+      <div class="review-actions">
+        <button class="review-btn review-back" id="backToQuizBtn">
+          <i class="fa-solid fa-arrow-left"></i> Back to Quiz
+        </button>
+        <button class="review-btn review-submit" id="submitQuizBtn">
+          Submit Quiz <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================== SCREEN 4: RESULT PAGE ===================== -->
+    <div class="screen" id="screenResult">
+      <div class="result-card" id="resultCard">
+        <div class="result-quiz-name" id="resultQuizName">
+          History & Origins
+        </div>
+        <div class="result-title" id="resultTitle">Assessment Complete</div>
+
+        <div class="result-score-ring-wrap">
+          <svg width="160" height="160" viewBox="0 0 160 160">
+            <circle class="result-ring-track" cx="80" cy="80" r="68" />
+            <circle
+              class="result-ring-fill"
+              id="resultRingFill"
+              cx="80"
+              cy="80"
+              r="68"
+            />
+          </svg>
+          <div class="result-ring-center">
+            <div class="result-score-frac" id="resultScoreFrac">8/10</div>
+            <div class="result-score-pct" id="resultScorePct">80%</div>
+          </div>
+        </div>
+
+        <div class="result-status-row">
+          <div class="result-pill" id="resultStatusPill">
+            <i class="fa-solid fa-circle-check"></i>
+            <span id="resultStatusText">Passed</span>
+          </div>
+          <div class="result-pill grade">
+            Grade: <span id="resultGrade">A</span>
+          </div>
+        </div>
+
+        <div class="result-badge-earned" id="resultBadgeBox">
+          <div class="result-badge-icon">🏅</div>
+          <div>
+            <div class="result-badge-text-label">Badge Earned</div>
+            <div class="result-badge-text-name" id="resultBadgeName">
+              History Explorer
+            </div>
+          </div>
+        </div>
+
+        <div class="result-info-row">
+          <div class="result-info-item">
+            <div class="result-info-value" id="resultAttemptsLeft">1</div>
+            <div class="result-info-label">Attempts Left</div>
+          </div>
+          <div class="result-info-item">
+            <div class="result-info-value" id="resultCorrectCount">8</div>
+            <div class="result-info-label">Correct</div>
+          </div>
+          <div class="result-info-item">
+            <div class="result-info-value" id="resultWrongCount">2</div>
+            <div class="result-info-label">Incorrect</div>
+          </div>
+        </div>
+
+        <div class="result-next-status" id="resultNextStatus">
+          <i class="fa-solid fa-unlock"></i> Quiz 2 Unlocked — Keep Going!
+        </div>
+
+        <div
+          class="result-review-toggle-wrap"
+          id="resultReviewToggleWrap"
+          style="display: none"
+        >
+          <button
+            class="result-review-toggle"
+            id="resultReviewToggleBtn"
+            type="button"
+          >
+            <span>
+              <i class="fa-solid fa-magnifying-glass"></i>
+              Want to see which questions you got wrong?
+            </span>
+            <i
+              class="fa-solid fa-chevron-down result-review-chevron"
+              id="resultReviewChevron"
+            ></i>
+          </button>
+          <div class="result-review-panel" id="resultReviewPanel">
+            <div class="result-review-list" id="resultReviewList"></div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <a href="dashboard.html" class="result-btn result-btn-primary">
+            <i class="fa-solid fa-house"></i> Back to Dashboard
+          </a>
+          <button
+            class="result-btn result-btn-retry"
+            id="retryBtn"
+            style="display: none"
+          >
+            <i class="fa-solid fa-rotate-right"></i> Retry Assessment
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/quiz-data.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/sound.js"></script>
+  </body>
+</html>

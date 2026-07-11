@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard | Royal Culinary Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+  </head>
+  <body>
+    <!-- ========== SIDEBAR OVERLAY ========== -->
+    <div
+      class="sidebar-overlay"
+      id="sidebarOverlay"
+      onclick="closeSidebar()"
+    ></div>
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+      <!-- Close btn (mobile) -->
+      <button class="sidebar-close-btn" onclick="closeSidebar()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Logo -->
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-img-wrap">
+          <img
+            src="./images/logo.png"
+            alt="Royal Culinary Academy Logo"
+            class="sidebar-logo-img"
+          />
+        </div>
+        <div class="sidebar-logo-text">
+          Royal Culinary
+          <span>Academy</span>
+        </div>
+      </div>
+
+      <!-- Student card -->
+      <div class="sidebar-student">
+        <div class="sidebar-avatar" id="sidebarAvatar">S</div>
+        <div class="sidebar-student-info">
+          <div class="sidebar-student-name" id="sidebarStudentName">
+            Loading...
+          </div>
+          <div class="sidebar-student-id" id="sidebarStudentId">—</div>
+        </div>
+        <div class="sidebar-online-dot"></div>
+      </div>
+
+      <!-- Nav -->
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Main</div>
+        <a class="sidebar-link active" href="#welcome" onclick="setActive(this)"
+          ><i class="fa-solid fa-house"></i><span>Dashboard</span></a
+        >
+        <a class="sidebar-link" href="#overview" onclick="setActive(this)"
+          ><i class="fa-solid fa-chart-pie"></i><span>Overview</span></a
+        >
+        <a class="sidebar-link" href="#journey" onclick="setActive(this)"
+          ><i class="fa-solid fa-route"></i><span>Learning Journey</span></a
+        >
+
+        <div class="nav-section-label">Learning</div>
+        <a class="sidebar-link" href="#courses" onclick="setActive(this)"
+          ><i class="fa-solid fa-book-open"></i><span>My Courses</span></a
+        >
+        <a class="sidebar-link" href="#assessment" onclick="setActive(this)"
+          ><i class="fa-solid fa-pen-to-square"></i><span>Assessments</span
+          ><em class="nav-badge">2</em></a
+        >
+        <a class="sidebar-link" href="#marks" onclick="setActive(this)"
+          ><i class="fa-solid fa-star-half-stroke"></i
+          ><span>Internal Marks</span></a
+        >
+        <a class="sidebar-link" href="#certificate" onclick="setActive(this)"
+          ><i class="fa-solid fa-certificate"></i><span>Certificates</span></a
+        >
+
+        <div class="nav-section-label">Academy</div>
+        <a class="sidebar-link" href="#classes" onclick="setActive(this)"
+          ><i class="fa-solid fa-calendar-days"></i
+          ><span>Upcoming Classes</span></a
+        >
+        <a class="sidebar-link" href="#trainers" onclick="setActive(this)"
+          ><i class="fa-solid fa-chalkboard-user"></i><span>Trainers</span></a
+        >
+        <a class="sidebar-link" href="#badges" onclick="setActive(this)"
+          ><i class="fa-solid fa-medal"></i><span>Badges</span></a
+        >
+        <a class="sidebar-link" href="#streak" onclick="setActive(this)"
+          ><i class="fa-solid fa-fire"></i><span>Learning Streak</span></a
+        >
+
+        <div class="nav-section-label">Resources</div>
+        <a class="sidebar-link" href="#notifications" onclick="setActive(this)"
+          ><i class="fa-solid fa-bell"></i><span>Notifications</span
+          ><em class="nav-badge">4</em></a
+        >
+        <a class="sidebar-link" href="#resources" onclick="setActive(this)"
+          ><i class="fa-solid fa-folder-open"></i
+          ><span>Resource Library</span></a
+        >
+        <a class="sidebar-link" href="#activity" onclick="setActive(this)"
+          ><i class="fa-solid fa-clock-rotate-left"></i
+          ><span>Recent Activity</span></a
+        >
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a class="sidebar-link sidebar-home-link" href="index.html"
+          ><i class="fa-solid fa-arrow-left"></i><span>Back to Home</span></a
+        >
+        <button class="sidebar-logout" onclick="logoutStudent()">
+          <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ========== MAIN AREA ========== -->
+    <div class="main-area" id="mainArea">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            class="sidebar-toggle"
+            id="sidebarToggle"
+            onclick="toggleSidebar()"
+          >
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="topbar-breadcrumb">
+            <span class="topbar-page-label">
+              <i class="fa-solid fa-house" style="font-size: 10px"></i>
+              Dashboard
+            </span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-icon-btn" title="Notifications">
+            <i class="fa-solid fa-bell"></i>
+            <span class="dot"></span>
+          </div>
+          <div class="topbar-icon-btn" title="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+          <div class="topbar-profile" onclick="toggleProfileMenu()">
+            <div class="topbar-avatar" id="topbarAvatar">S</div>
+            <div class="topbar-profile-text">
+              <div class="topbar-name" id="topbarNameFull">Student</div>
+              <div class="topbar-role">Student</div>
+            </div>
+            <i class="fa-solid fa-chevron-down topbar-chevron"></i>
+          </div>
+
+          <!-- Profile dropdown -->
+          <div class="profile-dropdown" id="profileDropdown">
+            <div class="profile-dropdown-header">
+              <div class="profile-dropdown-avatar" id="dropdownAvatar">S</div>
+              <div>
+                <div class="profile-dropdown-name" id="dropdownName">
+                  Student
+                </div>
+                <div class="profile-dropdown-email" id="dropdownEmail">—</div>
+              </div>
+            </div>
+            <div class="profile-dropdown-divider"></div>
+            <a class="profile-dropdown-item" href="#"
+              ><i class="fa-solid fa-user"></i> My Profile</a
+            >
+            <a class="profile-dropdown-item" href="#courses"
+              ><i class="fa-solid fa-book-open"></i> My Courses</a
+            >
+            <a class="profile-dropdown-item" href="#certificate"
+              ><i class="fa-solid fa-certificate"></i> Certificates</a
+            >
+            <div class="profile-dropdown-divider"></div>
+            <button
+              class="profile-dropdown-item profile-logout"
+              onclick="logoutStudent()"
+            >
+              <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <main class="content">
+        <!-- ===== SECTION 1: WELCOME HERO ===== -->
+        <section id="welcome">
+          <!-- Greeting + Quote bar -->
+          <div class="greeting-bar">
+            <div class="greeting-left">
+              <div class="greeting-time-icon" id="greetingIcon">🌙</div>
+              <div>
+                <div class="greeting-text">
+                  Good <span id="timeGreeting">Evening</span>,
+                  <span class="greeting-name" id="greetingName">Student</span>
+                </div>
+                <div class="greeting-date" id="greetingDate">—</div>
+              </div>
+            </div>
+            <div class="greeting-quote" id="greetingQuote">
+              <i class="fa-solid fa-quote-left"></i>
+              <span id="quoteText">Loading quote...</span>
+              <i class="fa-solid fa-quote-right"></i>
+            </div>
+          </div>
+
+          <!-- Hero card -->
+          <div class="welcome-hero">
+            <svg width="0" height="0" style="position: absolute">
+              <defs>
+                <linearGradient
+                  id="progressGrad"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stop-color="#A7E8BD" />
+                  <stop offset="100%" stop-color="#1F6F5F" />
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <!-- Decorative orbs -->
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+            <div class="hero-orb hero-orb-3"></div>
+
+            <div class="hero-grid">
+              <!-- LEFT -->
+              <div class="hero-left">
+                <div class="hero-eyebrow">
+                  <div class="hero-eyebrow-dot"></div>
+                  <div class="hero-eyebrow-text">Active Student</div>
+                </div>
+                <div class="hero-welcome">Welcome Back,</div>
+                <div class="hero-name" id="heroName">Student</div>
+
+                <div class="hero-chips">
+                  <div class="hero-chip">
+                    <i class="fa-solid fa-id-card"></i>
+                    <strong id="heroStudentId">—</strong>
+                  </div>
+                  <div class="hero-chip">
+                    <i class="fa-solid fa-utensils"></i>
+                    <span id="heroCuisine">—</span>
+                  </div>
+                  <div class="hero-chip">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <span id="heroTrainer">—</span>
+                  </div>
+                  <div class="hero-chip">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span id="heroEnrollDate">—</span>
+                  </div>
+                  <div class="hero-chip">
+                    <i class="fa-solid fa-clock"></i>
+                    <span id="heroDuration">—</span>
+                  </div>
+                </div>
+
+                <div class="hero-actions">
+                  <button
+                    class="hero-btn hero-btn-primary"
+                    onclick="scrollToSection('courses')"
+                  >
+                    <i class="fa-solid fa-play"></i> Continue Learning
+                  </button>
+                  <button
+                    class="hero-btn hero-btn-secondary"
+                    onclick="scrollToSection('assessment')"
+                  >
+                    <i class="fa-solid fa-pen-to-square"></i> Take Assessment
+                  </button>
+                  <button
+                    class="hero-btn hero-btn-ghost"
+                    onclick="scrollToSection('overview')"
+                  >
+                    <i class="fa-solid fa-chart-line"></i> View Progress
+                  </button>
+                </div>
+              </div>
+
+              <!-- RIGHT: Progress ring -->
+              <div class="hero-right">
+                <div class="progress-ring-wrap">
+                  <svg width="160" height="160" viewBox="0 0 160 160">
+                    <circle
+                      class="progress-ring-track"
+                      cx="80"
+                      cy="80"
+                      r="68"
+                    />
+                    <circle
+                      class="progress-ring-fill"
+                      id="progressRingFill"
+                      cx="80"
+                      cy="80"
+                      r="68"
+                    />
+                  </svg>
+                  <div class="progress-ring-center">
+                    <div class="progress-ring-pct" id="progressPct">0%</div>
+                    <div class="progress-ring-label">Completion</div>
+                  </div>
+                </div>
+
+                <div class="hero-mini-stats">
+                  <div class="mini-stat">
+                    <div class="mini-stat-value" id="miniModules">0/12</div>
+                    <div class="mini-stat-label">Modules</div>
+                  </div>
+                  <div class="mini-stat">
+                    <div class="mini-stat-value" id="miniAssessments">0/3</div>
+                    <div class="mini-stat-label">Quizzes</div>
+                  </div>
+                  <div class="mini-stat">
+                    <div
+                      class="mini-stat-value mini-stat-cert"
+                      id="miniCertStatus"
+                    >
+                      Pending
+                    </div>
+                    <div class="mini-stat-label">Certificate</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Academy Showcase -->
+          <div class="showcase-card">
+            <div class="showcase-inner">
+              <div class="showcase-text">
+                <div class="showcase-eyebrow">Academy Showcase</div>
+                <div class="showcase-title">
+                  Welcome to Royal<br />Culinary Academy
+                </div>
+                <div class="showcase-desc">
+                  Discover professional culinary education, expert chef
+                  mentorship, industry-recognized certifications, and hands-on
+                  learning experiences.
+                </div>
+                <button class="showcase-play-btn" onclick="playShowcase()">
+                  <span class="play-icon"
+                    ><i class="fa-solid fa-play"></i
+                  ></span>
+                  Play Academy Showcase
+                </button>
+                <div class="showcase-duration">
+                  Duration: 1:30 – 2:00 Minutes
+                </div>
+              </div>
+              <div class="showcase-visual">
+                <div
+                  class="showcase-visual-bg"
+                  style="
+                    background-image:
+                      linear-gradient(
+                        135deg,
+                        rgba(6, 16, 30, 0.55),
+                        rgba(31, 111, 95, 0.35)
+                      ),
+                      url(&quot;./images/academy-showcase-poster.jpg&quot;);
+                    background-size: cover;
+                    background-position: center;
+                  "
+                ></div>
+                <div class="showcase-play-circle" onclick="playShowcase()">
+                  <i class="fa-solid fa-play"></i>
+                </div>
+                <div class="showcase-visual-label">
+                  Academy Showcase Preview
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Academy Showcase — Video Player Modal -->
+          <div class="showcase-modal-overlay" id="showcaseModalOverlay">
+            <div class="showcase-modal-box">
+              <button
+                class="showcase-modal-close"
+                id="showcaseModalClose"
+                aria-label="Close video"
+              >
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+              <video
+                id="showcaseVideo"
+                class="showcase-modal-video"
+                controls
+                playsinline
+                poster="./images/academy-showcase-poster.jpg"
+              >
+                <source src="./assets/video/academy-showcase.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          </div>
+        </section>
+
+        <!-- PLACEHOLDERS for Sections 2–14 -->
+        <!-- ===== SECTION 2: LEARNING OVERVIEW ===== -->
+        <section id="overview">
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow">Section 2</div>
+              <div class="section-title">Learning Overview</div>
+            </div>
+            <button class="section-link" onclick="scrollToSection('courses')">
+              View Courses <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <div class="kpi-grid">
+            <!-- Card 1: Courses -->
+            <div class="kpi-card kpi-teal">
+              <div class="kpi-card-glow"></div>
+              <div class="kpi-top">
+                <div class="kpi-icon-wrap kpi-icon-teal">
+                  <i class="fa-solid fa-book-open"></i>
+                </div>
+                <div class="kpi-trend-badge kpi-trend-up">
+                  <i class="fa-solid fa-arrow-trend-up"></i> +1
+                </div>
+              </div>
+              <div class="kpi-value" id="kpiCourses">3</div>
+              <div class="kpi-unit">Active</div>
+              <div class="kpi-label">Courses Enrolled</div>
+              <div class="kpi-bar-wrap">
+                <div class="kpi-bar kpi-bar-teal" style="width: 75%"></div>
+              </div>
+            </div>
+
+            <!-- Card 2: Assessments -->
+            <div class="kpi-card kpi-coral">
+              <div class="kpi-card-glow"></div>
+              <div class="kpi-top">
+                <div class="kpi-icon-wrap kpi-icon-coral">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </div>
+                <div class="kpi-trend-badge kpi-trend-coral">
+                  <i class="fa-solid fa-check"></i> 2 left
+                </div>
+              </div>
+              <div class="kpi-value" id="kpiAssessments">5</div>
+              <div class="kpi-unit">Completed</div>
+              <div class="kpi-label">Assessments Passed</div>
+              <div class="kpi-bar-wrap">
+                <div class="kpi-bar kpi-bar-coral" style="width: 62%"></div>
+              </div>
+            </div>
+
+            <!-- Card 3: Certificates -->
+            <div class="kpi-card kpi-gold">
+              <div class="kpi-card-glow"></div>
+              <div class="kpi-top">
+                <div class="kpi-icon-wrap kpi-icon-gold">
+                  <i class="fa-solid fa-award"></i>
+                </div>
+                <div class="kpi-trend-badge kpi-trend-gold">
+                  <i class="fa-solid fa-hourglass-half"></i> 2 soon
+                </div>
+              </div>
+              <div class="kpi-value" id="kpiCertificates">1</div>
+              <div class="kpi-unit">Earned</div>
+              <div class="kpi-label">Certificates</div>
+              <div class="kpi-bar-wrap">
+                <div class="kpi-bar kpi-bar-gold" style="width: 33%"></div>
+              </div>
+            </div>
+
+            <!-- Card 4: Classes -->
+            <div class="kpi-card kpi-blue">
+              <div class="kpi-card-glow"></div>
+              <div class="kpi-top">
+                <div class="kpi-icon-wrap kpi-icon-blue">
+                  <i class="fa-solid fa-calendar-days"></i>
+                </div>
+                <div class="kpi-trend-badge kpi-trend-blue">
+                  <i class="fa-solid fa-clock"></i> Today
+                </div>
+              </div>
+              <div class="kpi-value" id="kpiClasses">2</div>
+              <div class="kpi-unit">Scheduled</div>
+              <div class="kpi-label">Upcoming Classes</div>
+              <div class="kpi-bar-wrap">
+                <div class="kpi-bar kpi-bar-blue" style="width: 50%"></div>
+              </div>
+            </div>
+
+            <!-- Card 5: Hours -->
+            <div class="kpi-card kpi-green">
+              <div class="kpi-card-glow"></div>
+              <div class="kpi-top">
+                <div class="kpi-icon-wrap kpi-icon-green">
+                  <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                <div class="kpi-trend-badge kpi-trend-up">
+                  <i class="fa-solid fa-fire"></i> +6 wk
+                </div>
+              </div>
+              <div class="kpi-value" id="kpiHours">48</div>
+              <div class="kpi-unit">Hours</div>
+              <div class="kpi-label">Learning Time</div>
+              <div class="kpi-bar-wrap">
+                <div class="kpi-bar kpi-bar-green" style="width: 80%"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ===== SECTION 3: LEARNING JOURNEY TIMELINE ===== -->
+        <section id="journey">
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow">
+                Section 3 · Indian Cuisine Mastery
+              </div>
+              <div class="section-title">Learning Journey</div>
+            </div>
+            <div class="journey-streak-badge">
+              <i class="fa-solid fa-fire"></i> 7-Day Streak
+            </div>
+          </div>
+
+          <div class="journey-outer">
+            <div class="journey-grid-bg"></div>
+
+            <!-- Legend -->
+            <div class="journey-legend">
+              <div class="jl-item">
+                <span class="jl-dot jl-dot-done"></span>Completed
+              </div>
+              <div class="jl-item">
+                <span class="jl-dot jl-dot-active"></span>In Progress
+              </div>
+              <div class="jl-item">
+                <span class="jl-dot jl-dot-locked"></span>Locked
+              </div>
+              <div class="jl-prog-label">
+                <i class="fa-solid fa-chart-line"></i>
+                Overall: <strong id="journeyOverallPctTop">72% Complete</strong>
+              </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="journey-track-wrap">
+              <div class="journey-rail"></div>
+              <div class="journey-rail-fill" id="journeyRailFill"></div>
+
+              <!-- Step 1: Enrolment -->
+              <div
+                class="jstep jstep-done"
+                onclick="scrollToSection('courses')"
+              >
+                <div class="jnode jnode-done">
+                  <span class="jscore-pill">May '26</span>
+                  <i class="fa-solid fa-flag-checkered"></i>
+                </div>
+                <div class="jstep-body">
+                  <div class="jstep-title">Enrolment</div>
+                  <div class="jstep-sub">15 May 2026</div>
+                  <div class="jstep-badge jbadge-done">Done</div>
+                </div>
+              </div>
+
+              <!-- Step 2: Module 1 -->
+              <div
+                class="jstep jstep-done"
+                onclick="scrollToSection('courses')"
+              >
+                <div class="jnode jnode-done">
+                  <span class="jscore-pill">100%</span>
+                  <i class="fa-solid fa-book-open"></i>
+                </div>
+                <div class="jstep-body">
+                  <div class="jstep-title">Module 1</div>
+                  <div class="jstep-sub">History &amp; Origins</div>
+                  <div class="jstep-badge jbadge-done">Done</div>
+                </div>
+              </div>
+
+              <!-- Step 3: Module 2 -->
+              <div
+                class="jstep jstep-done"
+                onclick="scrollToSection('courses')"
+              >
+                <div class="jnode jnode-done">
+                  <span class="jscore-pill">100%</span>
+                  <i class="fa-solid fa-seedling"></i>
+                </div>
+                <div class="jstep-body">
+                  <div class="jstep-title">Module 2</div>
+                  <div class="jstep-sub">Spices &amp; Ingredients</div>
+                  <div class="jstep-badge jbadge-done">Done</div>
+                </div>
+              </div>
+
+              <!-- Step 4: Quiz 1 (dynamic) -->
+              <div
+                class="jstep jstep-done"
+                id="jstepQuiz1"
+                onclick="scrollToSection('assessment')"
+              >
+                <div class="jnode jnode-done">
+                  <span class="jscore-pill jscore-gold">80%</span>
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </div>
+                <div class="jstep-body">
+                  <div class="jstep-title">Quiz 1</div>
+                  <div class="jstep-sub">History Explorer</div>
+                  <div class="jstep-badge jbadge-done">A Grade</div>
+                </div>
+              </div>
+
+              <!-- Step 5: Quiz 2 (dynamic) -->
+              <div
+                class="jstep jstep-active"
+                id="jstepQuiz2"
+                onclick="scrollToSection('assessment')"
+              >
+                <div class="jnode jnode-active">
+                  <span class="jactive-tag">&#9654; YOU ARE HERE</span>
+                  <div class="jactive-dot"></div>
+                  <i class="fa-solid fa-clock"></i>
+                </div>
+                <div class="jstep-body">
+                  <div class="jstep-title jstep-title-active">Quiz 2</div>
+                  <div class="jstep-sub jstep-sub-active">2 Attempts Left</div>
+                  <div class="jstep-badge jbadge-active">In Progress</div>
+                </div>
+              </div>
+
+              <!-- Step 6: Quiz 3 (dynamic) -->
+              <div class="jstep jstep-locked" id="jstepQuiz3">
+                <div class="jnode jnode-locked">
+                  <i class="fa-solid fa-lock"></i>
+                </div>
+                <div class="jstep-body">
+                  <div class="jstep-title">Quiz 3</div>
+                  <div class="jstep-sub">Culture &amp; Etiquette</div>
+                  <div class="jstep-badge jbadge-locked">Locked</div>
+                </div>
+              </div>
+
+              <!-- Step 7: Certificate (dynamic) -->
+              <div
+                class="jstep jstep-locked"
+                id="jstepCertificate"
+                onclick="scrollToSection('certificate')"
+              >
+                <div class="jnode jnode-locked">
+                  <i class="fa-solid fa-award"></i>
+                </div>
+                <div class="jstep-body">
+                  <div class="jstep-title">Certificate</div>
+                  <div class="jstep-sub">Indian Cuisine</div>
+                  <div class="jstep-badge jbadge-locked">Pending</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Progress bar -->
+            <div class="journey-prog-row">
+              <span class="journey-prog-left">
+                <i class="fa-solid fa-chart-line"></i> Overall Completion
+              </span>
+              <span class="journey-prog-right" id="journeyProgRight">72%</span>
+            </div>
+            <div class="journey-prog-track">
+              <div class="journey-prog-fill" id="journeyProgFill"></div>
+            </div>
+
+            <!-- Summary strip -->
+            <div class="journey-summary">
+              <div class="jsumm-item">
+                <div class="jsumm-val jsumm-teal" id="jsummStepsDone">4/7</div>
+                <div class="jsumm-lbl">Steps Done</div>
+              </div>
+              <div class="jsumm-divider"></div>
+              <div class="jsumm-item">
+                <div class="jsumm-val jsumm-gold" id="jsummBestScore">80%</div>
+                <div class="jsumm-lbl">Best Quiz Score</div>
+              </div>
+              <div class="jsumm-divider"></div>
+              <div class="jsumm-item">
+                <div class="jsumm-val jsumm-coral" id="jsummQuizzesLeft">2</div>
+                <div class="jsumm-lbl">Quizzes Left</div>
+              </div>
+              <div class="jsumm-divider"></div>
+              <div class="jsumm-item">
+                <div class="jsumm-val jsumm-dim" id="jsummEstCert">~3 Wks</div>
+                <div class="jsumm-lbl">Est. to Certificate</div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ===== SECTION 4: MY COURSES ===== -->
+        <section id="courses">
+          <div class="section-header">
+            <div class="section-header-left">
+              <div class="section-eyebrow">
+                <i class="fa-solid fa-book-open"></i> My Courses
+              </div>
+              <h2 class="section-title-main">Your Enrolled Course</h2>
+            </div>
+          </div>
+
+          <!-- Ambient glow orbs -->
+          <div class="course-section-wrap">
+            <div class="course-orb course-orb-1"></div>
+            <div class="course-orb course-orb-2"></div>
+            <div class="course-orb course-orb-3"></div>
+
+            <!-- Course Main Card -->
+            <div class="course-main-card" id="courseMainCard">
+              <!-- Floating particles -->
+              <div class="course-particle course-particle-1"></div>
+              <div class="course-particle course-particle-2"></div>
+              <div class="course-particle course-particle-3"></div>
+
+              <!-- Top accent bar -->
+              <div class="course-card-accent" id="courseAccentBar"></div>
+
+              <div class="course-card-inner">
+                <!-- LEFT: Cuisine Icon + Badge -->
+                <div class="course-card-left">
+                  <div class="course-cuisine-icon" id="courseCuisineIcon">
+                    🍽️
+                  </div>
+                  <div class="course-cuisine-badge" id="courseCuisineBadge">
+                    —
+                  </div>
+                </div>
+
+                <!-- RIGHT: Details -->
+                <div class="course-card-right">
+                  <!-- Name + Status -->
+                  <div class="course-card-top-row">
+                    <h3 class="course-name" id="courseName">—</h3>
+                    <span class="course-status-pill">
+                      <span class="course-status-dot"></span> Active
+                    </span>
+                  </div>
+
+                  <!-- About -->
+                  <p class="course-about" id="courseAbout">—</p>
+
+                  <!-- Details strip -->
+                  <div class="course-details-strip">
+                    <div class="course-detail-item">
+                      <span class="cdi-icon"
+                        ><i class="fa-solid fa-calendar-check"></i
+                      ></span>
+                      <div>
+                        <div class="cdi-label">Enrolled On</div>
+                        <div class="cdi-val" id="courseEnrollDate">—</div>
+                      </div>
+                    </div>
+                    <div class="course-detail-item">
+                      <span class="cdi-icon"
+                        ><i class="fa-solid fa-clock"></i
+                      ></span>
+                      <div>
+                        <div class="cdi-label">Duration</div>
+                        <div class="cdi-val" id="courseDuration">—</div>
+                      </div>
+                    </div>
+                    <div class="course-detail-item">
+                      <span class="cdi-icon"
+                        ><i class="fa-solid fa-id-card"></i
+                      ></span>
+                      <div>
+                        <div class="cdi-label">Student ID</div>
+                        <div class="cdi-val" id="courseStudentId">—</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Trainer bar -->
+              <div class="course-trainer-bar" id="courseTrainerBar">
+                <div class="trainer-bar-left">
+                  <div class="trainer-avatar-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                  </div>
+                  <div>
+                    <div class="trainer-bar-label">Your Assigned Trainer</div>
+                    <div class="trainer-bar-name" id="courseTrainerName">—</div>
+                  </div>
+                </div>
+                <span class="trainer-bar-badge"
+                  ><i class="fa-solid fa-star"></i> Expert Chef</span
+                >
+              </div>
+            </div>
+            <!-- /.course-main-card -->
+
+            <!-- Not enrolled state -->
+            <div
+              class="course-not-enrolled"
+              id="courseNotEnrolled"
+              style="display: none"
+            >
+              <i class="fa-solid fa-circle-info"></i>
+              <p>You haven't enrolled in any course yet.</p>
+              <a href="index.html" class="course-enroll-link"
+                >Explore Courses →</a
+              >
+            </div>
+          </div>
+          <!-- /.course-section-wrap -->
+        </section>
+        <section id="assessment">
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow">Learning</div>
+              <div class="section-title">Assessment Center</div>
+            </div>
+          </div>
+          <div id="assessmentCardsWrap" class="assessment-grid"></div>
+        </section>
+        <section id="marks">
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow">Learning</div>
+              <div class="section-title">Internal Marks</div>
+            </div>
+          </div>
+          <div id="internalMarksWrap"></div>
+        </section>
+        <section id="certificate">
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow">Achievement</div>
+              <div class="section-title">Certificate Progress</div>
+            </div>
+          </div>
+          <div id="certificateWrap"></div>
+        </section>
+        <section id="classes">
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow">Schedule</div>
+              <div class="section-title">Upcoming Classes</div>
+            </div>
+          </div>
+          <div id="classesWrap"></div>
+        </section>
+        <section id="trainers">
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow">Academy</div>
+              <div class="section-title">Trainers & Mentors</div>
+            </div>
+          </div>
+          <div id="trainersWrap"></div>
+        </section>
+        <section id="badges">
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow">Achievement</div>
+              <div class="section-title">Badges & Achievements</div>
+            </div>
+          </div>
+          <div id="badgesWrap"></div>
+        </section>
+        <section id="streak">
+          <div class="section-coming-soon">
+            <i class="fa-solid fa-fire"></i>Section 11: Learning Streak
+          </div>
+        </section>
+        <section id="notifications">
+          <div class="section-coming-soon">
+            <i class="fa-solid fa-bell"></i>Section 12: Notifications
+          </div>
+        </section>
+        <section id="resources">
+          <div class="section-coming-soon">
+            <i class="fa-solid fa-folder-open"></i>Section 13: Resource Library
+          </div>
+        </section>
+        <section id="activity">
+          <div class="section-coming-soon">
+            <i class="fa-solid fa-clock-rotate-left"></i>Section 14: Recent
+            Activity
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="js/quiz-data.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/sound.js"></script>
+  </body>
+</html>

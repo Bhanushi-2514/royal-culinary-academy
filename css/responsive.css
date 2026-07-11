@@ -1,0 +1,864 @@
+/* =========================================
+   GLOBAL NAVBAR (Homepage + Course Page)
+========================================= */
+@media (max-width: 992px) {
+  .navbar,
+  .course-navbar {
+    padding: 14px 0;
+    position: relative;
+  }
+
+  .menu-toggle,
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 1001;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 70px;
+    right: -100%;
+    width: 280px;
+    height: calc(100vh - 70px);
+    background: #021a54;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+    padding: 30px 20px;
+    transition: 0.4s ease;
+    z-index: 1000;
+    overflow-y: auto;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  body.menu-open {
+    overflow: hidden;
+  }
+}
+
+/* =========================================
+   HOMEPAGE HERO
+========================================= */
+@media (max-width: 768px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-image {
+    order: -1;
+    margin-bottom: 20px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero-text h1 {
+    font-size: 34px;
+  }
+
+  .hero-text p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-text h1 {
+    font-size: 28px;
+  }
+}
+
+/* =========================================
+   HOMEPAGE ABOUT
+========================================= */
+@media (max-width: 992px) {
+  .about-wrapper {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .about-left,
+  .about-right {
+    width: 100%;
+  }
+
+  .about-right img {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .about-section h2 {
+    font-size: 28px;
+  }
+}
+
+/* =========================================
+   POPULAR COURSES
+========================================= */
+@media (max-width: 992px) {
+  .course-grid,
+  .popular-course-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .course-grid,
+  .popular-course-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .course-card {
+    padding: 20px;
+  }
+}
+
+/* =========================================
+   TRAINING SECTION
+========================================= */
+@media (max-width: 992px) {
+  .training-wrapper {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .training-image,
+  .training-content {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   PLACEMENT SECTION
+========================================= */
+@media (max-width: 992px) {
+  .placement-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .placement-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   TESTIMONIAL SECTION
+========================================= */
+@media (max-width: 992px) {
+  .testimonial-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   HOME CTA
+========================================= */
+@media (max-width: 768px) {
+  .cta-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+/* =========================================
+   COURSE HERO
+========================================= */
+@media (max-width: 768px) {
+  .course-hero {
+    padding: 120px 20px 70px;
+    text-align: center;
+  }
+
+  .hero-content h1 {
+    font-size: 32px;
+  }
+
+  .hero-content p {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   COURSE QUICK NAV
+========================================= */
+@media (max-width: 768px) {
+  .nav-chip-wrap {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .nav-chip-wrap a {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   CUISINE CARDS
+========================================= */
+@media (max-width: 992px) {
+  .cuisine-card,
+  .cuisine-card.reverse {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .card-image,
+  .card-content {
+    width: 100%;
+  }
+
+  .card-image img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (max-width: 576px) {
+  .card-content h2 {
+    font-size: 28px;
+  }
+
+  .cuisine-btn {
+    width: 100%;
+  }
+
+  .level-box {
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================
+   BATCH SECTION
+========================================= */
+@media (max-width: 992px) {
+  .batch-grid,
+  .upcoming-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .batch-grid,
+  .upcoming-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   TRAINERS
+========================================= */
+@media (max-width: 992px) {
+  .trainer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .trainer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trainer-card img {
+    height: 280px;
+    object-fit: cover;
+  }
+}
+
+/* =========================================
+   TRAINER POPUP
+========================================= */
+@media (max-width: 576px) {
+  .trainer-canvas {
+    width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+}
+
+/* =========================================
+   WHY CHOOSE
+========================================= */
+@media (max-width: 992px) {
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   CERTIFICATE
+========================================= */
+@media (max-width: 992px) {
+  .certificate-wrapper {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .certificate-content,
+  .certificate-image-area {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   LIVE TRAINING
+========================================= */
+@media (max-width: 992px) {
+  .live-wrapper {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .live-content,
+  .live-image-area {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   REVIEWS
+========================================= */
+@media (max-width: 992px) {
+  .reviews-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   FINAL CTA
+========================================= */
+@media (max-width: 768px) {
+  .cta-trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .poll-options {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 576px) {
+  .cta-trust-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .final-cta-heading h2 {
+    font-size: 28px;
+  }
+}
+
+/* =========================================
+   FOOTER (Both Pages)
+========================================= */
+@media (max-width: 992px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+}
+
+@media (max-width: 576px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .trust-items {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* =========================================
+   SIGNUP MODAL
+========================================= */
+@media (max-width: 768px) {
+  .signup-card {
+    width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+  }
+}
+
+@media (max-width: 576px) {
+  .signup-card {
+    width: 100%;
+    padding: 20px;
+  }
+}
+
+/* =========================================
+   ENROLL MODAL
+========================================= */
+@media (max-width: 768px) {
+  .modal-overlay {
+    padding: 20px;
+    overflow-y: auto;
+  }
+
+  .enroll-modal {
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 576px) {
+  .modal-overlay {
+    padding: 10px;
+  }
+
+  .enroll-modal {
+    max-height: 95vh;
+    border-radius: 18px;
+  }
+
+  .step-indicator {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .modal-footer {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-footer button {
+    width: 100%;
+  }
+
+  .modal-body input,
+  .modal-body select,
+  .modal-body textarea {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .step button {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   BILL BOX
+========================================= */
+@media (max-width: 576px) {
+  #billBox {
+    padding: 15px;
+  }
+
+  #billBox h3 {
+    font-size: 18px;
+  }
+
+  #billBox p {
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   VERY SMALL DEVICES
+========================================= */
+@media (max-width: 400px) {
+  .hero-text h1,
+  .hero-content h1,
+  .final-cta-heading h2 {
+    font-size: 24px;
+  }
+
+  .card-content h2 {
+    font-size: 24px;
+  }
+
+  .nav-links {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   LANDSCAPE PHONES
+========================================= */
+@media (max-height: 500px) and (orientation: landscape) {
+  .nav-links {
+    overflow-y: auto;
+  }
+
+  .signup-card,
+  .enroll-modal,
+  .trainer-canvas {
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+}
+
+/* =========================================
+   REDUCE HEAVY EFFECTS ON MOBILE
+========================================= */
+@media (max-width: 768px) {
+  .modal-overlay::before,
+  .modal-overlay::after,
+  .wave,
+  .cert-glow,
+  .review-glow,
+  .live-shape,
+  .cta-glow {
+    opacity: 0.15;
+    filter: blur(60px);
+  }
+
+  .review-card:hover,
+  .trainer-card:hover,
+  .why-card:hover {
+    transform: none;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — HERO + SHOWCASE + KPI
+============================================================ */
+@media (max-width: 1100px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-right {
+    flex-direction: row;
+    min-width: unset;
+    justify-content: flex-start;
+  }
+  .showcase-inner {
+    grid-template-columns: 1fr;
+  }
+  .showcase-text {
+    padding: 24px 26px 20px;
+  }
+  .showcase-desc {
+    max-width: none;
+  }
+  .showcase-visual {
+    min-height: 200px;
+    border-left: none;
+    border-top: 1px solid rgba(199, 234, 228, 0.07);
+  }
+  .greeting-quote {
+    display: none;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — UPCOMING CLASSES (3 → 2 → 1 columns)
+============================================================ */
+/* Keep 3 columns further down by compacting the card itself:
+   drop the "Remind" label text (icon-only button) and tighten
+   padding/gaps so 3-up stays comfortable on common laptop widths. */
+@media (max-width: 1300px) and (min-width: 1001px) {
+  .class-card {
+    padding: 13px 12px 13px 15px;
+    gap: 10px;
+  }
+  .class-card-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 17px;
+  }
+  .class-remind-btn {
+    padding: 7px 9px;
+  }
+  .class-remind-btn .remind-label {
+    display: none;
+  }
+}
+
+@media (max-width: 1000px) {
+  .classes-day-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .remind-label {
+    display: none;
+  }
+  .class-remind-btn {
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    box-shadow: none;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: 8px 0 60px rgba(0, 0, 0, 0.6);
+  }
+  .sidebar-close-btn {
+    display: flex;
+  }
+  .main-area {
+    margin-left: 0;
+  }
+  .content {
+    padding: 14px;
+  }
+  .welcome-hero {
+    padding: 20px;
+  }
+  .hero-name {
+    font-size: 24px;
+  }
+  .greeting-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .topbar-page-label {
+    display: none;
+  }
+  .topbar-profile-text {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-actions .hero-btn span {
+    display: none;
+  }
+  .hero-chips {
+    gap: 6px;
+  }
+  .hero-chip {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+  .showcase-visual {
+    min-height: 170px;
+  }
+  .showcase-text {
+    padding: 20px 18px 18px;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — JOURNEY
+============================================================ */
+@media (max-width: 760px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .journey-track-wrap {
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+  .journey-rail,
+  .journey-rail-fill {
+    display: none;
+  }
+  .jstep {
+    max-width: 80px;
+  }
+  .journey-summary {
+    flex-wrap: wrap;
+  }
+  .jsumm-divider {
+    display: none;
+  }
+  .jsumm-item {
+    flex: 1 1 45%;
+  }
+}
+@media (max-width: 500px) {
+  .kpi-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 900px) {
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+  .quiz-body-grid {
+    grid-template-columns: 1fr;
+  }
+  .navigator-card {
+    order: -1;
+  }
+  .nav-grid {
+    grid-template-columns: repeat(10, 1fr);
+  }
+  .review-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .screen {
+    padding: 20px 14px 40px;
+  }
+  .question-card {
+    padding: 22px;
+  }
+  .question-text {
+    font-size: 17px;
+  }
+  .nav-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .review-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .result-info-row {
+    gap: 16px;
+  }
+  .quiz-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .marks-top {
+    flex-direction: column;
+    text-align: center;
+  }
+  .classes-day-cards {
+    grid-template-columns: 1fr;
+    padding-left: 18px;
+  }
+  .class-card {
+    flex-wrap: wrap;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — SECTION 4: YOUR ENROLLED COURSE
+============================================================ */
+@media (max-width: 700px) {
+  .course-card-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+    padding: 24px 20px 20px;
+  }
+  .course-card-left {
+    flex-direction: row;
+    justify-content: center;
+    min-width: 0;
+  }
+  .course-card-right {
+    align-items: center;
+    width: 100%;
+  }
+  .course-card-top-row {
+    width: 100%;
+    justify-content: center;
+  }
+  .course-name {
+    font-size: 19px;
+  }
+  .course-about {
+    max-width: 100%;
+    width: 100%;
+    text-align: center;
+  }
+  .course-details-strip {
+    width: 100%;
+    flex-direction: column;
+  }
+  .course-detail-item {
+    border-right: none;
+    border-bottom: 1px solid rgba(199, 234, 228, 0.07);
+    justify-content: center;
+  }
+  .course-detail-item:last-child {
+    border-bottom: none;
+  }
+  .course-trainer-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+}
+
+/* ============================================================
+   SECTION 9 & 10 RESPONSIVE — Trainers / Badges
+============================================================ */
+@media (max-width: 768px) {
+  .trainer-spotlight-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .trainer-spotlight {
+    padding: 22px;
+  }
+  .trainer-spotlight-meta {
+    gap: 12px;
+  }
+  .badges-summary-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .badges-summary-bar-track {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .trainer-grid,
+  .badges-grid {
+    grid-template-columns: 1fr;
+  }
+  .trainer-spotlight-avatar {
+    width: 72px;
+    height: 72px;
+    font-size: 32px;
+  }
+  .badge-card {
+    padding: 20px 14px;
+  }
+}
