@@ -78,7 +78,7 @@
         >
         <a class="sidebar-link" href="#assessment" onclick="setActive(this)"
           ><i class="fa-solid fa-pen-to-square"></i><span>Assessments</span
-          ><em class="nav-badge">2</em></a
+          ><em class="nav-badge" id="assessmentNavBadge">2</em></a
         >
         <a class="sidebar-link" href="#marks" onclick="setActive(this)"
           ><i class="fa-solid fa-star-half-stroke"></i
@@ -106,7 +106,7 @@
         <div class="nav-section-label">Resources</div>
         <a class="sidebar-link" href="#notifications" onclick="setActive(this)"
           ><i class="fa-solid fa-bell"></i><span>Notifications</span
-          ><em class="nav-badge">4</em></a
+          ><em class="nav-badge" id="notifNavBadge">4</em></a
         >
         <a class="sidebar-link" href="#resources" onclick="setActive(this)"
           ><i class="fa-solid fa-folder-open"></i
@@ -148,9 +148,13 @@
           </div>
         </div>
         <div class="topbar-right">
-          <div class="topbar-icon-btn" title="Notifications">
+          <div
+            class="topbar-icon-btn"
+            title="Notifications"
+            onclick="document.getElementById('notifications').scrollIntoView({behavior:'smooth'});"
+          >
             <i class="fa-solid fa-bell"></i>
-            <span class="dot"></span>
+            <span class="dot" id="topbarNotifDot"></span>
           </div>
           <div class="topbar-icon-btn" title="Search">
             <i class="fa-solid fa-magnifying-glass"></i>
@@ -408,7 +412,7 @@
                 playsinline
                 poster="./images/academy-showcase-poster.jpg"
               >
-                <source src="./assets/video/academy-showcase.mp4" type="video/mp4" />
+                <source src="./video/academy-showcase.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
             </div>
@@ -883,14 +887,22 @@
           <div id="badgesWrap"></div>
         </section>
         <section id="streak">
-          <div class="section-coming-soon">
-            <i class="fa-solid fa-fire"></i>Section 11: Learning Streak
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow">Momentum</div>
+              <div class="section-title">Learning Streak</div>
+            </div>
           </div>
+          <div id="streakWrap"></div>
         </section>
         <section id="notifications">
-          <div class="section-coming-soon">
-            <i class="fa-solid fa-bell"></i>Section 12: Notifications
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow">Updates</div>
+              <div class="section-title">Notifications</div>
+            </div>
           </div>
+          <div id="notificationsWrap"></div>
         </section>
         <section id="resources">
           <div class="section-coming-soon">

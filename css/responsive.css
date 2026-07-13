@@ -862,3 +862,46 @@
     padding: 20px 14px;
   }
 }
+
+
+/* ============================================================
+   SECTION 11 & 12 RESPONSIVE — Streak / Notifications
+============================================================ */
+@media (max-width: 768px) {
+  .streak-stats-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .streak-stat-card.highlight {
+    grid-column: 1 / -1;
+  }
+  .streak-week-strip {
+    padding: 14px 10px;
+  }
+  .cal-grid {
+    padding: 12px;
+    gap: 4px;
+  }
+  .cal-cell {
+    font-size: 10px;
+  }
+  .cal-widget {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .streak-stats-row {
+    grid-template-columns: 1fr;
+  }
+  .notif-card {
+    flex-wrap: wrap;
+  }
+  .notif-dismiss {
+    margin-left: auto;
+  }
+  .streak-day-circle {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+  }
+}

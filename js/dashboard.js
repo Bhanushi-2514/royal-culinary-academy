@@ -416,6 +416,8 @@ document.addEventListener("DOMContentLoaded", function () {
   loadClassesSection();
   loadTrainersSection();
   loadBadgesSection();
+  loadStreakSection();
+  loadNotificationsSection();
   initScrollSpy();
 });
 
@@ -1759,4 +1761,471 @@ function loadBadgesSection() {
     const fill = document.getElementById("badgesSummaryFill");
     if (fill) fill.style.width = pct + "%";
   }, 200);
+}
+
+/* ============================================================
+   SECTION 11: LEARNING STREAK
+   Streak is derived from real visits: each time a student opens
+   the dashboard, today's local date is logged (deduped) into
+   activityLog_<scope>. Current streak, longest streak, and the
+   month calendar are all computed live from that log — nothing
+   here is pre-seeded or fake.
+============================================================ */
+function formatDateKey(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function getActivityLog(scopeKey) {
+  return JSON.parse(localStorage.getItem("activityLog_" + scopeKey) || "[]");
+}
+
+function recordTodayActivity(scopeKey) {
+  const key = formatDateKey(new Date());
+  const dates = getActivityLog(scopeKey);
+  if (!dates.includes(key)) {
+    dates.push(key);
+    localStorage.setItem("activityLog_" + scopeKey, JSON.stringify(dates));
+  }
+  return dates;
+}
+
+function computeStreakStats(dateStrings) {
+  const datesSet = new Set(dateStrings);
+
+  let current = 0;
+  const cursor = new Date();
+  while (datesSet.has(formatDateKey(cursor))) {
+    current++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+
+  const sorted = [...datesSet].sort();
+  let longest = 0,
+    run = 0,
+    prev = null;
+  sorted.forEach((d) => {
+    if (prev) {
+      const diffDays = Math.round((new Date(d) - new Date(prev)) / 86400000);
+      run = diffDays === 1 ? run + 1 : 1;
+    } else {
+      run = 1;
+    }
+    longest = Math.max(longest, run);
+    prev = d;
+  });
+  longest = Math.max(longest, current);
+
+  const now = new Date();
+  const ymPrefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+  const activeThisMonth = sorted.filter((d) => d.startsWith(ymPrefix)).length;
+
+  return { current, longest, activeThisMonth, datesSet };
+}
+
+function buildWeekStrip(datesSet) {
+  const now = new Date();
+  const dayOfWeek = (now.getDay() + 6) % 7; // 0 = Monday
+  const monday = new Date(now);
+  monday.setDate(now.getDate() - dayOfWeek);
+  const labels = ["M", "T", "W", "T", "F", "S", "S"];
+  const todayKey = formatDateKey(now);
+
+  let html = "";
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(monday);
+    d.setDate(monday.getDate() + i);
+    const key = formatDateKey(d);
+    const active = datesSet.has(key);
+    const isToday = key === todayKey;
+    html += `
+      <div class="streak-day" style="animation-delay:${i * 60}ms">
+        <span class="streak-day-label">${labels[i]}</span>
+        <span class="streak-day-circle ${active ? "active" : ""} ${isToday ? "today" : ""}">
+          <i class="fa-solid ${active ? "fa-fire" : "fa-circle"}"></i>
+        </span>
+      </div>`;
+  }
+  return html;
+}
+
+function buildMonthCalendar(datesSet) {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const firstOfMonth = new Date(year, month, 1);
+  const startOffset = (firstOfMonth.getDay() + 6) % 7;
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const monthLabel = now.toLocaleString("default", {
+    month: "long",
+    year: "numeric",
+  });
+
+  const dow = ["M", "T", "W", "T", "F", "S", "S"]
+    .map((d) => `<div class="cal-dow">${d}</div>`)
+    .join("");
+
+  let cells = "";
+  let idx = 0;
+  for (let i = 0; i < startOffset; i++) {
+    cells += `<div class="cal-cell empty"></div>`;
+    idx++;
+  }
+  for (let day = 1; day <= daysInMonth; day++) {
+    const d = new Date(year, month, day);
+    const active = datesSet.has(formatDateKey(d));
+    const isToday = day === now.getDate();
+    const delay = idx * 10;
+    cells += `
+      <div class="cal-cell ${active ? "active" : ""} ${isToday ? "today" : ""}" style="animation-delay:${delay}ms">
+        <span class="cal-cell-num">${day}</span>
+        ${active ? '<i class="fa-solid fa-fire cal-cell-icon"></i>' : ""}
+      </div>`;
+    idx++;
+  }
+
+  return {
+    monthLabel,
+    html: `<div class="cal-widget"><div class="cal-grid">${dow}${cells}</div></div>`,
+  };
+}
+
+function loadStreakSection() {
+  const cu = JSON.parse(localStorage.getItem("currentUser") || "{}");
+  const enrollment = cu.enrollment || {};
+  const cuisine = enrollment.cuisine || "";
+  const wrap = document.getElementById("streakWrap");
+  if (!wrap) return;
+
+  if (!cuisine) {
+    wrap.innerHTML = `
+      <div class="no-course">
+        <i class="fa-solid fa-fire"></i>
+        <h3>No Streak Yet</h3>
+        <p>Enroll in a course and visit daily to start building your learning streak.</p>
+        <a href="index.html"><i class="fa-solid fa-arrow-right"></i> Browse Courses</a>
+      </div>`;
+    return;
+  }
+
+  const scopeKey = getUserScopeKey();
+  const dates = recordTodayActivity(scopeKey);
+  const stats = computeStreakStats(dates);
+  const weekStrip = buildWeekStrip(stats.datesSet);
+  const cal = buildMonthCalendar(stats.datesSet);
+
+  let message;
+  if (stats.current >= 30)
+    message = "Incredible dedication \u2014 you're a true culinary scholar.";
+  else if (stats.current >= 14)
+    message = "Two weeks strong \u2014 your consistency is paying off.";
+  else if (stats.current >= 7)
+    message = "A full week streak! Keep the momentum going.";
+  else if (stats.current >= 3)
+    message = "You're building a great habit \u2014 keep it up!";
+  else message = "Come back tomorrow to keep your streak alive!";
+
+  wrap.innerHTML = `
+    <div class="streak-stats-row">
+      <div class="streak-stat-card highlight">
+        <div class="streak-stat-icon"><i class="fa-solid fa-fire"></i></div>
+        <div class="streak-stat-value" data-target="${stats.current}">0</div>
+        <div class="streak-stat-label">Day${stats.current === 1 ? "" : "s"} Current Streak</div>
+      </div>
+      <div class="streak-stat-card">
+        <div class="streak-stat-icon"><i class="fa-solid fa-trophy"></i></div>
+        <div class="streak-stat-value" data-target="${stats.longest}">0</div>
+        <div class="streak-stat-label">Longest Streak</div>
+      </div>
+      <div class="streak-stat-card">
+        <div class="streak-stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+        <div class="streak-stat-value" data-target="${stats.activeThisMonth}">0</div>
+        <div class="streak-stat-label">Active Days This Month</div>
+      </div>
+    </div>
+
+    <div class="streak-message"><i class="fa-solid fa-quote-left"></i> ${message}</div>
+
+    <div class="streak-week-title"><i class="fa-solid fa-star"></i> This Week</div>
+    <div class="streak-week-strip">${weekStrip}</div>
+
+    <div class="streak-cal-header">
+      <div class="streak-cal-title"><i class="fa-solid fa-calendar-days"></i> ${cal.monthLabel}</div>
+    </div>
+    ${cal.html}
+  `;
+
+  wrap.querySelectorAll(".streak-stat-value").forEach((el) => {
+    const target = parseInt(el.getAttribute("data-target"), 10) || 0;
+    animateCountUp(el, target);
+  });
+}
+
+function animateCountUp(el, target, duration = 900) {
+  if (!target) {
+    el.textContent = "0";
+    return;
+  }
+  const startTime = performance.now();
+  function tick(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(target * eased);
+    if (progress < 1) requestAnimationFrame(tick);
+    else el.textContent = target;
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ============================================================
+   SECTION 12: NOTIFICATIONS
+   Live-computed each load from real dashboard state (quiz
+   status/scores/attempts, badges, certificate eligibility,
+   today's classes, streak). Nothing is timestamped since none
+   of that is persisted with real event times, so items are
+   labelled honestly ("New", not a fake "2 hours ago"). Dismissal
+   is the one piece of real persisted state — it's what makes
+   the unread badge counts genuine.
+============================================================ */
+const MAX_QUIZ_ATTEMPTS = 2;
+
+function computeNotifications(cu, scopeKey) {
+  const enrollment = cu.enrollment || {};
+  const cuisine = enrollment.cuisine || "";
+  const notifs = [];
+
+  if (!cuisine) {
+    notifs.push({
+      id: "welcome-enroll",
+      type: "info",
+      icon: "fa-graduation-cap",
+      title: "Welcome to Royal Culinary Academy",
+      text: "Enroll in a cuisine course to unlock classes, assessments, trainers and more.",
+      priority: 2,
+    });
+    return notifs;
+  }
+
+  const scores = JSON.parse(
+    localStorage.getItem("quizScores_" + scopeKey) || "{}",
+  );
+  const attempts = JSON.parse(
+    localStorage.getItem("quizAttempts_" + scopeKey) || "{}",
+  );
+  const earnedBadges = JSON.parse(
+    localStorage.getItem("quizBadges_" + scopeKey) || "{}",
+  );
+  const bank = typeof getQuizBank === "function" ? getQuizBank(cuisine) : null;
+
+  const quizKeys = ["quiz1", "quiz2", "quiz3"];
+  const passed = {};
+  quizKeys.forEach((k) => {
+    passed[k] = (scores[k] || 0) >= 60;
+  });
+
+  quizKeys.forEach((k, idx) => {
+    const used = attempts[k] || 0;
+    const label = bank && bank[k] ? bank[k].title : `Assessment ${idx + 1}`;
+    if (!passed[k] && used >= MAX_QUIZ_ATTEMPTS) {
+      notifs.push({
+        id: `no-attempts-${k}`,
+        type: "warning",
+        icon: "fa-lock",
+        title: `No Attempts Remaining \u2014 Quiz ${idx + 1}`,
+        text: `You've used both attempts on ${label}.`,
+        priority: 1,
+      });
+    } else if (!passed[k] && used === MAX_QUIZ_ATTEMPTS - 1) {
+      notifs.push({
+        id: `low-attempts-${k}`,
+        type: "warning",
+        icon: "fa-triangle-exclamation",
+        title: `1 Attempt Left \u2014 Quiz ${idx + 1}`,
+        text: `You have 1 attempt remaining on ${label}. Make it count.`,
+        priority: 1,
+      });
+    }
+  });
+
+  quizKeys.forEach((k, idx) => {
+    const prevKey = quizKeys[idx - 1];
+    const unlocked = idx === 0 || passed[prevKey];
+    const attempted = (attempts[k] || 0) > 0;
+    const label = bank && bank[k] ? bank[k].title : `Assessment ${idx + 1}`;
+    if (unlocked && !attempted) {
+      notifs.push({
+        id: `unlocked-${k}`,
+        type: "info",
+        icon: "fa-lock-open",
+        title: `Quiz ${idx + 1} Unlocked`,
+        text: `${label} is ready for you to attempt.`,
+        priority: 2,
+      });
+    }
+  });
+
+  const badgeOrder = ["quiz1", "quiz2", "quiz3", "master"];
+  let mostRecentBadgeKey = null;
+  badgeOrder.forEach((k) => {
+    if (earnedBadges[k]) mostRecentBadgeKey = k;
+  });
+  if (mostRecentBadgeKey) {
+    notifs.push({
+      id: `badge-${mostRecentBadgeKey}`,
+      type: "success",
+      icon: mostRecentBadgeKey === "master" ? "fa-crown" : "fa-medal",
+      title:
+        mostRecentBadgeKey === "master"
+          ? "Cuisine Master Achieved!"
+          : "New Badge Earned",
+      text: `You unlocked the "${earnedBadges[mostRecentBadgeKey]}" badge.`,
+      priority: 3,
+    });
+  }
+
+  const avgScore = Math.round(
+    ((scores.quiz1 || 0) + (scores.quiz2 || 0) + (scores.quiz3 || 0)) / 3,
+  );
+  if (passed.quiz1 && passed.quiz2 && passed.quiz3 && avgScore >= 60) {
+    notifs.push({
+      id: "cert-ready",
+      type: "success",
+      icon: "fa-certificate",
+      title: "Certificate Ready!",
+      text: "You've met all requirements \u2014 your certificate is ready to download.",
+      priority: 3,
+    });
+  }
+
+  const todaysClasses = (CLASS_SCHEDULE[cuisine] || []).filter(
+    (c) => c.day === "Today",
+  );
+  todaysClasses.forEach((c, i) => {
+    notifs.push({
+      id: `class-today-${i}`,
+      type: "info",
+      icon: "fa-chalkboard-user",
+      title: "Class Today",
+      text: `${c.title} at ${c.time} with ${c.trainer}.`,
+      priority: 2,
+    });
+  });
+
+  const dates = getActivityLog(scopeKey);
+  const stats = computeStreakStats(dates);
+  const milestones = [30, 14, 7, 3];
+  for (const m of milestones) {
+    if (stats.current >= m) {
+      notifs.push({
+        id: `streak-${m}`,
+        type: "success",
+        icon: "fa-fire",
+        title: `${m}-Day Streak!`,
+        text: `You've visited ${m} days in a row. Keep the fire burning.`,
+        priority: 3,
+      });
+      break;
+    }
+  }
+
+  return notifs;
+}
+
+function loadNotificationsSection() {
+  const cu = JSON.parse(localStorage.getItem("currentUser") || "{}");
+  const scopeKey = getUserScopeKey();
+  const wrap = document.getElementById("notificationsWrap");
+  if (!wrap) return;
+
+  const dismissed = JSON.parse(
+    localStorage.getItem("notifDismissed_" + scopeKey) || "[]",
+  );
+  const notifs = computeNotifications(cu, scopeKey)
+    .filter((n) => !dismissed.includes(n.id))
+    .sort((a, b) => a.priority - b.priority);
+
+  updateNotifBadgeCount(notifs.length);
+  updateAssessmentBadgeCount(cu, scopeKey);
+
+  if (!notifs.length) {
+    wrap.innerHTML = `
+      <div class="no-course">
+        <i class="fa-solid fa-check-double"></i>
+        <h3>You're All Caught Up</h3>
+        <p>No new notifications right now \u2014 check back after your next class or quiz.</p>
+      </div>`;
+    return;
+  }
+
+  const typeLabel = {
+    warning: "Action Needed",
+    info: "Update",
+    success: "Achievement",
+  };
+
+  let html = `<div class="notif-list">`;
+  notifs.forEach((n, i) => {
+    html += `
+      <div class="notif-card notif-${n.type}" style="animation-delay:${i * 70}ms">
+        <div class="notif-icon"><i class="fa-solid ${n.icon}"></i></div>
+        <div class="notif-body">
+          <span class="notif-tag">${typeLabel[n.type]}</span>
+          <div class="notif-title">${n.title}</div>
+          <div class="notif-text">${n.text}</div>
+        </div>
+        <button class="notif-dismiss" onclick="dismissNotification('${n.id}')" title="Dismiss">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>`;
+  });
+  html += `</div>`;
+  wrap.innerHTML = html;
+}
+
+function dismissNotification(id) {
+  const scopeKey = getUserScopeKey();
+  const dismissed = JSON.parse(
+    localStorage.getItem("notifDismissed_" + scopeKey) || "[]",
+  );
+  if (!dismissed.includes(id)) dismissed.push(id);
+  localStorage.setItem("notifDismissed_" + scopeKey, JSON.stringify(dismissed));
+  loadNotificationsSection();
+}
+
+function updateNotifBadgeCount(count) {
+  const navBadge = document.getElementById("notifNavBadge");
+  if (navBadge) {
+    navBadge.textContent = count > 9 ? "9+" : String(count);
+    navBadge.style.display = count > 0 ? "" : "none";
+  }
+  const dot = document.getElementById("topbarNotifDot");
+  if (dot) dot.style.display = count > 0 ? "" : "none";
+}
+
+function updateAssessmentBadgeCount(cu, scopeKey) {
+  const navBadge = document.getElementById("assessmentNavBadge");
+  if (!navBadge) return;
+  const enrollment = cu.enrollment || {};
+  const cuisine = enrollment.cuisine || "";
+  if (!cuisine) {
+    navBadge.style.display = "none";
+    return;
+  }
+  const scores = JSON.parse(
+    localStorage.getItem("quizScores_" + scopeKey) || "{}",
+  );
+  const quizKeys = ["quiz1", "quiz2", "quiz3"];
+  const passed = {};
+  quizKeys.forEach((k) => {
+    passed[k] = (scores[k] || 0) >= 60;
+  });
+  let pendingCount = 0;
+  quizKeys.forEach((k, idx) => {
+    const unlocked = idx === 0 || passed[quizKeys[idx - 1]];
+    if (unlocked && !passed[k]) pendingCount++;
+  });
+  navBadge.textContent = String(pendingCount);
+  navBadge.style.display = pendingCount > 0 ? "" : "none";
 }
