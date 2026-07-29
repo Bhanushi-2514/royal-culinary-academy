@@ -151,7 +151,11 @@
           <div
             class="topbar-icon-btn"
             title="Notifications"
-            onclick="document.getElementById('notifications').scrollIntoView({behavior:'smooth'});"
+            onclick="
+              document
+                .getElementById('notifications')
+                .scrollIntoView({ behavior: 'smooth' })
+            "
           >
             <i class="fa-solid fa-bell"></i>
             <span class="dot" id="topbarNotifDot"></span>
@@ -412,7 +416,7 @@
                 playsinline
                 poster="./images/academy-showcase-poster.jpg"
               >
-                <source src="./video/academy-showcase.mp4" type="video/mp4" />
+                <source src="./assets/video/academy-showcase.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
             </div>
@@ -905,15 +909,22 @@
           <div id="notificationsWrap"></div>
         </section>
         <section id="resources">
-          <div class="section-coming-soon">
-            <i class="fa-solid fa-folder-open"></i>Section 13: Resource Library
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow">Learn</div>
+              <div class="section-title">Resource Library</div>
+            </div>
           </div>
+          <div id="resourcesWrap"></div>
         </section>
         <section id="activity">
-          <div class="section-coming-soon">
-            <i class="fa-solid fa-clock-rotate-left"></i>Section 14: Recent
-            Activity
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow">Reflect</div>
+              <div class="section-title">Recent Activity</div>
+            </div>
           </div>
+          <div id="activityWrap"></div>
         </section>
       </main>
     </div>

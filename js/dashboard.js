@@ -418,6 +418,9 @@ document.addEventListener("DOMContentLoaded", function () {
   loadBadgesSection();
   loadStreakSection();
   loadNotificationsSection();
+  loadResourcesSection();
+  loadActivitySection();
+  startSessionTracking();
   initScrollSpy();
 });
 
@@ -932,7 +935,7 @@ function loadCertificateSection() {
                   <div class="cp-laurel">🏅</div>
                   <div class="cp-laurel-text">
                     <div class="cp-laurel-label">CERTIFICATE ID</div>
-                    <div class="cp-laurel-value">${"RCA/" + new Date().getFullYear() + "/" + (cu.studentId || "00000").replace("RCA", "")}</div>
+                    <div class="cp-laurel-value">${"RCA/" + new Date().getFullYear() + "/" + (cu.studentId || "00000").replace("RCA","")}</div>
                     <div class="cp-laurel-star">★</div>
                   </div>
                 </div>
@@ -948,7 +951,7 @@ function loadCertificateSection() {
                   <div class="cp-laurel">🏅</div>
                   <div class="cp-laurel-text">
                     <div class="cp-laurel-label">DATE OF ISSUE</div>
-                    <div class="cp-laurel-value">${new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "long", year: "numeric" })}</div>
+                    <div class="cp-laurel-value">${new Date().toLocaleDateString("en-IN", {day:"2-digit", month:"long", year:"numeric"})}</div>
                     <div class="cp-laurel-star">★</div>
                   </div>
                 </div>
@@ -998,7 +1001,7 @@ function loadCertificateSection() {
               <!-- SIGNATURES -->
               <div class="cp-sigs-row">
                 <div class="cp-sig-block">
-                  <div class="cp-sig-script">${enrollment.trainer ? enrollment.trainer.replace("Chef ", "") : "Rahul Mehta"}</div>
+                  <div class="cp-sig-script">${enrollment.trainer ? enrollment.trainer.replace("Chef ","") : "Rahul Mehta"}</div>
                   <div class="cp-sig-line-gold"></div>
                   <div class="cp-sig-name">${enrollment.trainer || "Chef Rahul Mehta"}</div>
                   <div class="cp-sig-role">Head Chef Trainer</div>
@@ -1763,6 +1766,7 @@ function loadBadgesSection() {
   }, 200);
 }
 
+
 /* ============================================================
    SECTION 11: LEARNING STREAK
    Streak is derived from real visits: each time a student opens
@@ -1808,7 +1812,9 @@ function computeStreakStats(dateStrings) {
     prev = null;
   sorted.forEach((d) => {
     if (prev) {
-      const diffDays = Math.round((new Date(d) - new Date(prev)) / 86400000);
+      const diffDays = Math.round(
+        (new Date(d) - new Date(prev)) / 86400000,
+      );
       run = diffDays === 1 ? run + 1 : 1;
     } else {
       run = 1;
@@ -1881,15 +1887,92 @@ function buildMonthCalendar(datesSet) {
     cells += `
       <div class="cal-cell ${active ? "active" : ""} ${isToday ? "today" : ""}" style="animation-delay:${delay}ms">
         <span class="cal-cell-num">${day}</span>
-        ${active ? '<i class="fa-solid fa-fire cal-cell-icon"></i>' : ""}
+        ${active ? '<span class="cal-cell-dot"></span>' : ""}
       </div>`;
     idx++;
   }
 
   return {
     monthLabel,
-    html: `<div class="cal-widget"><div class="cal-grid">${dow}${cells}</div></div>`,
+    html: `<div class="cal-collapse" id="calCollapse"><div class="cal-widget">${buildRainOverlay()}<div class="cal-grid">${dow}${cells}</div></div></div>`,
   };
+}
+
+function buildRainOverlay() {
+  let drops = "";
+  for (let i = 0; i < 7; i++) {
+    const left = (Math.random() * 92 + 2).toFixed(1);
+    const delay = (Math.random() * 3).toFixed(2);
+    const duration = (1.5 + Math.random() * 1.3).toFixed(2);
+    drops += `<span class="cal-raindrop" style="left:${left}%; animation-delay:${delay}s; animation-duration:${duration}s;"></span>`;
+  }
+  let clouds = "";
+  for (let i = 0; i < 4; i++) {
+    const top = (Math.random() * 16).toFixed(1);
+    const left = (Math.random() * 70).toFixed(1);
+    const scale = (0.8 + Math.random() * 0.7).toFixed(2);
+    const delay = (Math.random() * 8).toFixed(2);
+    const duration = (12 + Math.random() * 9).toFixed(2);
+    clouds += `<span class="cal-storm-cloud" style="top:${top}%; left:${left}%; transform:scale(${scale}); animation-delay:${delay}s; animation-duration:${duration}s;"></span>`;
+  }
+  return `<div class="cal-rain-bg"><div class="cal-storm-clouds">${clouds}</div>${drops}</div>`;
+}
+
+function buildSandOverlay() {
+  let sand = "";
+  for (let i = 0; i < 16; i++) {
+    const left = (Math.random() * 96 + 1).toFixed(1);
+    const delay = (Math.random() * 5).toFixed(2);
+    const duration = (3.5 + Math.random() * 3).toFixed(2);
+    const size = (1 + Math.random() * 2.2).toFixed(1);
+    const drift = (Math.random() * 24 - 12).toFixed(0);
+    const fade = (0.35 + Math.random() * 0.45).toFixed(2);
+    sand += `<span class="cal-sand" style="left:${left}%; width:${size}px; height:${size}px; animation-delay:${delay}s; animation-duration:${duration}s; --dx:${drift}px; --peak-op:${fade};"></span>`;
+  }
+  return `<div class="cal-sand-bg">${sand}</div>`;
+}
+
+/* ── Destiny panels: decorative aurora/night-sky quote cards that fill
+   the empty space beside the streak calendar ── */
+const DESTINY_QUOTES = [
+  "Somewhere between the stars and the sea, a path was written just for you.",
+  "Destiny does not knock \u2014 it waits quietly for those who keep walking.",
+  "Every ember remembers the flame it once was meant to become.",
+  "The night keeps no ledger, yet it never forgets who returned.",
+  "A thousand quiet nights shape the one morning legends are born from.",
+  "Some paths are paved by chance. Yours was paved by choice, again and again.",
+  "The stars do not count days \u2014 they simply wait for you to arrive.",
+  "What is written in silence is often the loudest kind of destiny.",
+];
+
+function buildDestinyPanel(side) {
+  const dayIndex = Math.floor(Date.now() / 86400000);
+  const closedOffset = side === "left" ? 0 : 1;
+  const openOffset = side === "left" ? 2 : 3;
+  const closedQuote =
+    DESTINY_QUOTES[(dayIndex + closedOffset) % DESTINY_QUOTES.length];
+  const openQuote =
+    DESTINY_QUOTES[(dayIndex + openOffset) % DESTINY_QUOTES.length];
+
+  let stars = "";
+  for (let i = 0; i < 14; i++) {
+    const left = (Math.random() * 96 + 1).toFixed(1);
+    const top = (Math.random() * 90 + 3).toFixed(1);
+    const delay = (Math.random() * 4).toFixed(2);
+    const duration = (2 + Math.random() * 2.5).toFixed(2);
+    const size = (1 + Math.random() * 1.6).toFixed(1);
+    stars += `<span class="destiny-star" style="left:${left}%; top:${top}%; width:${size}px; height:${size}px; animation-delay:${delay}s; animation-duration:${duration}s;"></span>`;
+  }
+
+  return `
+    <div class="streak-destiny-panel streak-destiny-${side}">
+      <div class="destiny-aurora"></div>
+      <div class="destiny-lightning"></div>
+      <div class="destiny-stars">${stars}</div>
+      <div class="destiny-quote destiny-quote-closed"><i class="fa-solid fa-moon destiny-quote-mark"></i>${closedQuote}</div>
+      <div class="destiny-quote destiny-quote-open"><i class="fa-solid fa-bolt destiny-quote-mark"></i>${openQuote}</div>
+    </div>
+  `;
 }
 
 function loadStreakSection() {
@@ -1951,16 +2034,46 @@ function loadStreakSection() {
     <div class="streak-week-title"><i class="fa-solid fa-star"></i> This Week</div>
     <div class="streak-week-strip">${weekStrip}</div>
 
-    <div class="streak-cal-header">
-      <div class="streak-cal-title"><i class="fa-solid fa-calendar-days"></i> ${cal.monthLabel}</div>
+    <div class="streak-cal-layout">
+      ${buildDestinyPanel("left")}
+      <div class="streak-cal-wrap">
+        <div class="streak-cal-header" onclick="toggleCalendar()">
+          <div class="streak-cal-title"><i class="fa-solid fa-calendar-days"></i> ${cal.monthLabel}</div>
+          <div class="streak-cal-toggle-btn"><i class="fa-solid fa-chevron-down"></i></div>
+        </div>
+        ${buildSandOverlay()}
+        ${cal.html}
+      </div>
+      ${buildDestinyPanel("right")}
     </div>
-    ${cal.html}
   `;
 
   wrap.querySelectorAll(".streak-stat-value").forEach((el) => {
     const target = parseInt(el.getAttribute("data-target"), 10) || 0;
     animateCountUp(el, target);
   });
+}
+
+function toggleCalendar() {
+  const header = document.querySelector(".streak-cal-header");
+  const collapse = document.getElementById("calCollapse");
+  const layout = document.querySelector(".streak-cal-layout");
+  if (!header || !collapse) return;
+  const isOpen = collapse.classList.toggle("open");
+  if (layout) layout.classList.toggle("raining", isOpen);
+  header.classList.toggle("open", isOpen);
+  if (isOpen) {
+    playRcaSound("windWoosh");
+    setTimeout(() => playRcaSound("rainOpen"), 400);
+  } else {
+    playRcaSound("sandClose");
+  }
+}
+
+function playRcaSound(key) {
+  if (typeof RCA_SOUND !== "undefined" && RCA_SOUND && RCA_SOUND.play) {
+    RCA_SOUND.play(key);
+  }
 }
 
 function animateCountUp(el, target, duration = 900) {
@@ -2027,7 +2140,8 @@ function computeNotifications(cu, scopeKey) {
 
   quizKeys.forEach((k, idx) => {
     const used = attempts[k] || 0;
-    const label = bank && bank[k] ? bank[k].title : `Assessment ${idx + 1}`;
+    const label =
+      bank && bank[k] ? bank[k].title : `Assessment ${idx + 1}`;
     if (!passed[k] && used >= MAX_QUIZ_ATTEMPTS) {
       notifs.push({
         id: `no-attempts-${k}`,
@@ -2053,7 +2167,8 @@ function computeNotifications(cu, scopeKey) {
     const prevKey = quizKeys[idx - 1];
     const unlocked = idx === 0 || passed[prevKey];
     const attempted = (attempts[k] || 0) > 0;
-    const label = bank && bank[k] ? bank[k].title : `Assessment ${idx + 1}`;
+    const label =
+      bank && bank[k] ? bank[k].title : `Assessment ${idx + 1}`;
     if (unlocked && !attempted) {
       notifs.push({
         id: `unlocked-${k}`,
@@ -2133,6 +2248,65 @@ function computeNotifications(cu, scopeKey) {
   return notifs;
 }
 
+const NOTIF_TIPS = [
+  {
+    icon: "fa-lightbulb",
+    tag: "Tip",
+    title: "Sharpen Your Knives",
+    text: "Precision starts with the blade \u2014 give them a few minutes before your next session.",
+    type: "info",
+  },
+  {
+    icon: "fa-book-open",
+    tag: "Reminder",
+    title: "Revisit Old Notes",
+    text: "A quick review of past lessons can double what you retain before an exam.",
+    type: "info",
+  },
+  {
+    icon: "fa-utensils",
+    tag: "Chef's Note",
+    title: "Taste As You Cook",
+    text: "Trust your palate, not just the timer \u2014 great chefs adjust as they go.",
+    type: "success",
+  },
+  {
+    icon: "fa-seedling",
+    tag: "Did You Know",
+    title: "Mise en Place Matters",
+    text: "Prepping ingredients first is your best defense against kitchen chaos.",
+    type: "info",
+  },
+  {
+    icon: "fa-fire",
+    tag: "Keep Going",
+    title: "Momentum Adds Up",
+    text: "Even 10 quiet minutes of practice today keeps your streak alive.",
+    type: "success",
+  },
+  {
+    icon: "fa-star",
+    tag: "Worth A Look",
+    title: "Check Your Trainers",
+    text: "Feedback on your last submitted dish may already be waiting for you.",
+    type: "info",
+  },
+  {
+    icon: "fa-award",
+    tag: "Small Reminder",
+    title: "New Milestone?",
+    text: "Your badges page might have something new waiting to be noticed.",
+    type: "success",
+  },
+  {
+    icon: "fa-leaf",
+    tag: "Inspiration",
+    title: "Every Dish Starts Somewhere",
+    text: "Every great dish began as someone's first, imperfect attempt.",
+    type: "info",
+  },
+];
+
 function loadNotificationsSection() {
   const cu = JSON.parse(localStorage.getItem("currentUser") || "{}");
   const scopeKey = getUserScopeKey();
@@ -2149,14 +2323,23 @@ function loadNotificationsSection() {
   updateNotifBadgeCount(notifs.length);
   updateAssessmentBadgeCount(cu, scopeKey);
 
+  const sky = buildSunsetSky();
+
+  // when caught up, keep the ticker alive with a rotating set of tips
+  // instead of a dead empty state \u2014 a fresh pick shows up on every visit
+  let list = notifs;
   if (!notifs.length) {
-    wrap.innerHTML = `
-      <div class="no-course">
-        <i class="fa-solid fa-check-double"></i>
-        <h3>You're All Caught Up</h3>
-        <p>No new notifications right now \u2014 check back after your next class or quiz.</p>
-      </div>`;
-    return;
+    const viewKey = "notifViewCount_" + scopeKey;
+    const viewCount =
+      (parseInt(localStorage.getItem(viewKey) || "0", 10) || 0) + 1;
+    localStorage.setItem(viewKey, String(viewCount));
+
+    const pickCount = 3;
+    list = [];
+    for (let i = 0; i < pickCount; i++) {
+      const t = NOTIF_TIPS[(viewCount + i) % NOTIF_TIPS.length];
+      list.push({ ...t, id: `tip-${viewCount}-${i}`, priority: 9 });
+    }
   }
 
   const typeLabel = {
@@ -2165,23 +2348,76 @@ function loadNotificationsSection() {
     success: "Achievement",
   };
 
-  let html = `<div class="notif-list">`;
-  notifs.forEach((n, i) => {
-    html += `
-      <div class="notif-card notif-${n.type}" style="animation-delay:${i * 70}ms">
-        <div class="notif-icon"><i class="fa-solid ${n.icon}"></i></div>
-        <div class="notif-body">
-          <span class="notif-tag">${typeLabel[n.type]}</span>
-          <div class="notif-title">${n.title}</div>
-          <div class="notif-text">${n.text}</div>
-        </div>
-        <button class="notif-dismiss" onclick="dismissNotification('${n.id}')" title="Dismiss">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>`;
-  });
-  html += `</div>`;
-  wrap.innerHTML = html;
+  const buildItem = (n) => `
+    <div class="notif-ticker-item notif-${n.type}">
+      <span class="notif-ticker-icon"><i class="fa-solid ${n.icon}"></i></span>
+      <span class="notif-ticker-tag">${n.tag || typeLabel[n.type]}</span>
+      <span class="notif-ticker-title">${n.title}</span>
+      <button class="notif-ticker-dismiss" onclick="event.stopPropagation(); dismissNotification('${n.id}')" title="Dismiss">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span class="notif-ticker-sep">\u2726</span>
+    </div>`;
+
+  // duplicate the set so the marquee can loop seamlessly (translateX -50%)
+  const itemsHtml = list.map(buildItem).join("") + list.map(buildItem).join("");
+
+  wrap.innerHTML = `
+    <div class="notif-ticker-wrap" id="notifTickerWrap">
+      ${sky}
+      <button class="notif-ticker-toggle" id="notifTickerToggle" onclick="toggleNotifTicker()" title="Pause/Play">
+        <i class="fa-solid fa-pause"></i>
+      </button>
+      <div class="notif-ticker-track" id="notifTickerTrack">${itemsHtml}</div>
+    </div>`;
+
+  const track = document.getElementById("notifTickerTrack");
+  if (track) {
+    // measure once rendered so scroll speed stays visually consistent
+    // regardless of how many notifications are in the loop
+    requestAnimationFrame(() => {
+      const singleSetWidth = track.scrollWidth / 2;
+      const pxPerSecond = 55;
+      const duration = Math.max(10, singleSetWidth / pxPerSecond);
+      track.style.animationDuration = duration.toFixed(1) + "s";
+    });
+  }
+}
+
+function buildSunsetSky() {
+  let stars = "";
+  for (let i = 0; i < 10; i++) {
+    const left = (Math.random() * 42).toFixed(1);
+    const top = (Math.random() * 55 + 4).toFixed(1);
+    const delay = (Math.random() * 4).toFixed(2);
+    const duration = (2 + Math.random() * 2.5).toFixed(2);
+    const size = (1 + Math.random() * 1.4).toFixed(1);
+    stars += `<span class="notif-star" style="left:${left}%; top:${top}%; width:${size}px; height:${size}px; animation-delay:${delay}s; animation-duration:${duration}s;"></span>`;
+  }
+  let embers = "";
+  for (let i = 0; i < 9; i++) {
+    const left = (Math.random() * 96 + 1).toFixed(1);
+    const delay = (Math.random() * 6).toFixed(2);
+    const duration = (4.5 + Math.random() * 3.5).toFixed(2);
+    const size = (1.5 + Math.random() * 2).toFixed(1);
+    embers += `<span class="notif-ember" style="left:${left}%; width:${size}px; height:${size}px; animation-delay:${delay}s; animation-duration:${duration}s;"></span>`;
+  }
+  return `
+    <div class="notif-ticker-sky">
+      <div class="notif-sun"></div>
+      <div class="notif-ticker-stars">${stars}</div>
+      <div class="notif-ticker-embers">${embers}</div>
+    </div>`;
+}
+
+function toggleNotifTicker() {
+  const wrap = document.getElementById("notifTickerWrap");
+  const btn = document.getElementById("notifTickerToggle");
+  if (!wrap || !btn) return;
+  const paused = wrap.classList.toggle("paused");
+  btn.innerHTML = paused
+    ? '<i class="fa-solid fa-play"></i>'
+    : '<i class="fa-solid fa-pause"></i>';
 }
 
 function dismissNotification(id) {
@@ -2192,6 +2428,1122 @@ function dismissNotification(id) {
   if (!dismissed.includes(id)) dismissed.push(id);
   localStorage.setItem("notifDismissed_" + scopeKey, JSON.stringify(dismissed));
   loadNotificationsSection();
+}
+
+/* ============================================================
+   SECTION 13: RESOURCE LIBRARY
+   Veg-only guides, charts, and personalized notes, scoped per
+   enrolled cuisine \u2014 same pattern as QUIZ_BANK in quiz-data.js
+============================================================ */
+
+const RESOURCE_LIBRARY = {
+  sharedGuides: [
+    {
+      id: "kitchen-basics",
+      title: "Kitchen Basics",
+      tagline: "The three habits every good cook builds first.",
+      pages: [
+        {
+          heading: "Knife Skills",
+          icon: "fa-knife",
+          lines: [
+            "Hold the knife with a pinch grip, not a fist.",
+            'Curl your guiding hand into "the claw."',
+            "Start with basic cuts: dice, julienne, chiffonade.",
+            "Keep the blade sharp \u2014 dull knives slip and cause accidents.",
+          ],
+        },
+        {
+          heading: "Kitchen Safety",
+          icon: "fa-hand-sparkles",
+          lines: [
+            "Wash hands before and after handling raw ingredients.",
+            "Keep raw and ready-to-eat produce on separate boards.",
+            "Store cut vegetables chilled if not using immediately.",
+            "Turn pot handles inward so they can't be knocked over.",
+          ],
+        },
+        {
+          heading: "Mise en Place",
+          icon: "fa-list-check",
+          lines: [
+            "Read the whole recipe before you start.",
+            "Measure and prep everything first.",
+            "This turns mid-cook chaos into calm execution.",
+            "Clean as you go \u2014 a tidy station keeps you fast and focused.",
+          ],
+        },
+        {
+          heading: "A Closing Thought",
+          icon: "fa-seedling",
+          lines: [
+            "These three habits aren't glamorous, but they separate",
+            "confident cooks from stressed ones.",
+            "Practice them until they're automatic.",
+            "Every expert chef still returns to these basics daily.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "plating-presentation",
+      title: "Plating & Presentation",
+      tagline: "Eat with the eyes first.",
+      pages: [
+        {
+          heading: "The Rule of Odd Numbers",
+          icon: "fa-shapes",
+          lines: [
+            "Group elements in odds \u2014 3 or 5, not 2 or 4.",
+            "Odd groupings feel more natural to the eye.",
+            "Keep the main protein or item as the focal point.",
+            "Use a large, mostly-empty plate \u2014 don't overcrowd it.",
+          ],
+        },
+        {
+          heading: "Sauce Placement",
+          icon: "fa-droplet",
+          lines: [
+            "A swipe or pool anchors the plate visually.",
+            "Dot sauces for texture, don't drown the ingredients.",
+            "Warm sauces on warm plates, cold on cold.",
+            "A squeeze bottle gives you far more control than a spoon.",
+          ],
+        },
+        {
+          heading: "Color & Contrast",
+          icon: "fa-palette",
+          lines: [
+            "Aim for at least two contrasting colors on the plate.",
+            "A pop of green or red instantly lifts a neutral dish.",
+            "Avoid monochrome plates \u2014 the eye reads them as unfinished.",
+            "Let the natural color of ingredients do the work, not dye.",
+          ],
+        },
+        {
+          heading: "Height & Texture",
+          icon: "fa-layer-group",
+          lines: [
+            "Build upward for visual interest, not just outward.",
+            "Mix crunchy, smooth, and soft in the same dish.",
+            "Garnish should be edible and relevant \u2014 never decorative filler.",
+            "Lean tall elements against each other so they hold their shape.",
+          ],
+        },
+        {
+          heading: "Final Touches",
+          icon: "fa-wand-magic-sparkles",
+          lines: [
+            "Wipe the rim of the plate before serving.",
+            "Add fresh herbs and acidity right before it leaves the pass.",
+            "Serve immediately \u2014 plating fades fast.",
+            "Step back and look at the whole plate before it goes out.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "food-safety-storage",
+      title: "Food Safety & Storage",
+      tagline: "Keep it fresh, keep it safe.",
+      pages: [
+        {
+          heading: "The Danger Zone",
+          icon: "fa-temperature-half",
+          lines: [
+            "Bacteria multiply fastest between 5\u00b0C and 60\u00b0C.",
+            "Never leave cooked food out for more than 2 hours.",
+            "Cool leftovers quickly before refrigerating.",
+            "In hot weather, cut that window down to just 1 hour.",
+          ],
+        },
+        {
+          heading: "Storage Order in the Fridge",
+          icon: "fa-box-archive",
+          lines: [
+            "Raw meat on the bottom shelf, ready-to-eat on top.",
+            "Store in sealed containers, never open cans.",
+            "Label and date anything you plan to keep more than a day.",
+            "Keep the fridge at or below 4\u00b0C to slow bacterial growth.",
+          ],
+        },
+        {
+          heading: "Avoiding Cross-Contamination",
+          icon: "fa-shield-halved",
+          lines: [
+            "Use separate cutting boards for raw meat and produce.",
+            "Never place cooked food back on a plate that held it raw.",
+            "Wash utensils between tasks, not just at the end.",
+            "Sanitize surfaces after handling raw poultry or seafood.",
+          ],
+        },
+        {
+          heading: "Reheating Safely",
+          icon: "fa-fire-flame-simple",
+          lines: [
+            "Reheat until piping hot all the way through.",
+            "Only reheat leftovers once \u2014 discard after that.",
+            "Stir midway through microwave reheating for even heat.",
+            "Check the center of dense dishes, not just the edges.",
+          ],
+        },
+        {
+          heading: "Trust Your Senses, But Verify",
+          icon: "fa-magnifying-glass",
+          lines: [
+            "Smell and appearance catch obvious spoilage.",
+            "When in doubt, throw it out \u2014 it's not worth the risk.",
+            "A thermometer is more reliable than guessing.",
+            "Good habits here matter more than any single rule.",
+          ],
+        },
+      ],
+    },
+  ],
+
+  sharedCharts: {
+    conversions: {
+      title: "Measurement Conversions",
+      icon: "fa-ruler",
+      items: [
+        { label: "1 cup", value: "240 ml" },
+        { label: "1 tbsp", value: "15 ml" },
+        { label: "1 tsp", value: "5 ml" },
+        { label: "1 kg", value: "2.2 lb" },
+        { label: "1 inch", value: "2.5 cm" },
+        { label: "180\u00b0C oven", value: "350\u00b0F / Gas Mark 4" },
+      ],
+    },
+  },
+
+  cuisines: {
+    "Indian Cuisine": {
+      charts: {
+        spices: {
+          title: "Spices & Aromatics",
+          icon: "fa-pepper-hot",
+          items: [
+            {
+              name: "Turmeric",
+              color: "#e0a83e",
+              tip: "Earthy, colors dishes gold \u2014 add early in cooking.",
+            },
+            {
+              name: "Cumin",
+              color: "#8a6240",
+              tip: "Nutty \u2014 best bloomed in hot oil before other spices.",
+            },
+            {
+              name: "Garam Masala",
+              color: "#b5651d",
+              tip: "Warming blend \u2014 add near the end to preserve aroma.",
+            },
+            {
+              name: "Asafoetida",
+              color: "#d9c98a",
+              tip: "Pungent \u2014 use tiny pinches for depth in dals.",
+            },
+          ],
+        },
+        substitutions: {
+          title: "Substitutions",
+          icon: "fa-arrow-right-arrow-left",
+          items: [
+            { from: "Ghee", to: "Clarified butter or coconut oil" },
+            { from: "Paneer", to: "Firm tofu, pressed and cubed" },
+            { from: "Cream", to: "Cashew paste blended with water" },
+          ],
+        },
+      },
+      guides: [
+        {
+          id: "dal-fundamentals",
+          title: "Dal Fundamentals",
+          tagline: "The everyday staple, done right.",
+          pages: [
+            {
+              heading: "Types of Lentils",
+              icon: "fa-seedling",
+              lines: [
+                "Toor dal \u2014 mild, the everyday base.",
+                "Moong dal \u2014 light, cooks fastest.",
+                "Masoor dal \u2014 earthy, no soaking needed.",
+                "Chana dal \u2014 nutty, holds its shape well.",
+              ],
+            },
+            {
+              heading: "Soaking & Cooking Times",
+              icon: "fa-clock",
+              lines: [
+                "Split lentils: little to no soaking needed.",
+                "Whole lentils: soak 4\u20138 hours for even cooking.",
+                "Rinse until water runs clear before cooking.",
+                "A pressure cooker cuts cooking time dramatically.",
+              ],
+            },
+            {
+              heading: "Getting the Consistency Right",
+              icon: "fa-water",
+              lines: [
+                "Thicker dals suit rice, thinner ones suit rotis.",
+                "Mash a portion of the lentils to naturally thicken.",
+                "Add hot water to loosen, never cold \u2014 it dulls flavor.",
+                "Dal thickens further as it cools, so stop slightly early.",
+              ],
+            },
+            {
+              heading: "Tempering (Tadka) Basics",
+              icon: "fa-fire",
+              lines: [
+                "Heat oil or ghee until shimmering.",
+                "Add whole spices first, then aromatics.",
+                "Pour over finished dal just before serving.",
+                "The sizzle should be loud \u2014 that's the aroma releasing.",
+              ],
+            },
+            {
+              heading: "Flavor Variations",
+              icon: "fa-mortar-pestle",
+              lines: [
+                "Add tomatoes for tang, spinach for iron and color.",
+                "A pinch of hing (asafoetida) deepens the base flavor.",
+                "Coconut milk turns any dal richer and milder.",
+                "Regional dals vary widely \u2014 experiment with your own tadka.",
+              ],
+            },
+            {
+              heading: "Common Mistakes",
+              icon: "fa-triangle-exclamation",
+              lines: [
+                "Adding salt too early \u2014 wait until lentils soften.",
+                "Skipping the tadka \u2014 it's where the flavor lives.",
+                "Boiling too hard \u2014 keep it at a gentle simmer.",
+                "Under-seasoning \u2014 dal needs more salt than you'd expect.",
+              ],
+            },
+          ],
+        },
+      ],
+      notes: {
+        staticNotes: [
+          "Toast whole spices before grinding.",
+          "Rest dough for parathas 15\u201320 minutes.",
+          "Rinse rice until water runs clear.",
+          "Add salt to dal after it's soft, not before.",
+          "Layer biryani \u2014 don't stir, fold.",
+        ],
+      },
+    },
+
+    "Italian Cuisine": {
+      charts: {
+        spices: {
+          title: "Herbs & Aromatics",
+          icon: "fa-leaf",
+          items: [
+            {
+              name: "Basil",
+              color: "#4f7942",
+              tip: "Add at the very end \u2014 high heat kills the flavor fast.",
+            },
+            {
+              name: "Oregano",
+              color: "#6b8e23",
+              tip: "Dried is stronger than fresh \u2014 use less.",
+            },
+            {
+              name: "Garlic",
+              color: "#f0e6d2",
+              tip: "Saut\u00e9 gently \u2014 burnt garlic turns bitter instantly.",
+            },
+          ],
+        },
+        substitutions: {
+          title: "Substitutions",
+          icon: "fa-arrow-right-arrow-left",
+          items: [
+            { from: "Parmesan", to: "Nutritional yeast or veg hard cheese" },
+            { from: "Pancetta", to: "Smoked mushrooms for umami depth" },
+            { from: "Heavy cream", to: "Cashew cream or a b\u00e9chamel base" },
+          ],
+        },
+      },
+      guides: [
+        {
+          id: "pasta-from-scratch",
+          title: "Pasta from Scratch",
+          tagline: "Flour, eggs, and a little patience.",
+          pages: [
+            {
+              heading: "Choosing Your Flour",
+              icon: "fa-wheat-awn",
+              lines: [
+                "00 flour gives the softest, silkiest dough.",
+                "Semolina adds a firmer bite \u2014 good for shapes.",
+                "A blend of both is a common middle ground.",
+                "Whole wheat works too, but needs more resting time.",
+              ],
+            },
+            {
+              heading: "The Well Method",
+              icon: "fa-circle-dot",
+              lines: [
+                "Mound flour on a clean surface.",
+                "Make a well in the center for your eggs.",
+                "Gradually pull flour in from the edges as you mix.",
+                "Keep the outer wall tall so egg doesn't escape early.",
+              ],
+            },
+            {
+              heading: "Kneading & Resting",
+              icon: "fa-clock",
+              lines: [
+                "Knead 8\u201310 minutes until smooth and elastic.",
+                "Rest the dough, covered, for at least 30 minutes.",
+                "This relaxes the gluten and eases rolling.",
+                "The dough should spring back slowly when poked.",
+              ],
+            },
+            {
+              heading: "Rolling It Out",
+              icon: "fa-ruler-horizontal",
+              lines: [
+                "Work in small batches so dough doesn't dry out.",
+                "Start on the widest roller setting, then narrow gradually.",
+                "Fold and re-roll a few times early on for smoothness.",
+                "Lightly flour between passes to stop it sticking.",
+              ],
+            },
+            {
+              heading: "Shaping Basics",
+              icon: "fa-scissors",
+              lines: [
+                "Roll thin enough to see your hand's shadow through it.",
+                "Dust generously with flour to prevent sticking.",
+                "Cut shapes only once the sheet feels dry to the touch.",
+                "Toss cut pasta in semolina so strands don't clump.",
+              ],
+            },
+            {
+              heading: "Cooking Fresh Pasta",
+              icon: "fa-bowl-food",
+              lines: [
+                "Fresh pasta cooks in 1\u20133 minutes \u2014 watch it closely.",
+                "It's done when it floats and feels tender, not mushy.",
+                "Toss straight into sauce rather than draining and waiting.",
+                "Fresh pasta pairs best with lighter, simpler sauces.",
+              ],
+            },
+          ],
+        },
+      ],
+      notes: {
+        staticNotes: [
+          'Salt pasta water generously, "like the sea."',
+          "Reserve pasta water before draining \u2014 use it to loosen sauce.",
+          "Don't rinse cooked pasta.",
+          "Fresh dough rests minimum 30 minutes.",
+          "Risotto needs constant stirring \u2014 don't walk away.",
+        ],
+      },
+    },
+
+    "Chinese Cuisine": {
+      charts: {
+        spices: {
+          title: "Aromatics & Sauces",
+          icon: "fa-mortar-pestle",
+          items: [
+            {
+              name: "Ginger + Garlic",
+              color: "#d2a679",
+              tip: "The base of most stir-fries \u2014 added first.",
+            },
+            {
+              name: "Soy Sauce",
+              color: "#3b2415",
+              tip: "Light for seasoning, dark for color and depth.",
+            },
+            {
+              name: "Sesame Oil",
+              color: "#c68a3f",
+              tip: "Finishing oil only \u2014 loses aroma if heated too long.",
+            },
+          ],
+        },
+        substitutions: {
+          title: "Substitutions",
+          icon: "fa-arrow-right-arrow-left",
+          items: [
+            { from: "Oyster sauce", to: "Vegetarian mushroom sauce" },
+            { from: "Fish sauce", to: "Soy sauce + a little rice vinegar" },
+            { from: "Chicken stock", to: "Vegetable or mushroom stock" },
+          ],
+        },
+      },
+      guides: [
+        {
+          id: "wok-fundamentals",
+          title: "Wok Fundamentals",
+          tagline: "Heat, speed, and a well-seasoned wok.",
+          pages: [
+            {
+              heading: "Why Heat Matters Most",
+              icon: "fa-fire-flame-curved",
+              lines: [
+                "A wok wants high, consistent heat.",
+                "Low heat steams food instead of searing it.",
+                "Let the wok fully preheat before adding oil.",
+                "You'll see a faint shimmer rise off the surface when it's ready.",
+              ],
+            },
+            {
+              heading: "Prep Before You Start",
+              icon: "fa-list-check",
+              lines: [
+                "Cooking moves fast \u2014 nothing gets prepped mid-stir-fry.",
+                "Have every ingredient cut and within reach.",
+                "Sauces pre-mixed in a small bowl, ready to pour.",
+                "Line everything up in the order it goes into the wok.",
+              ],
+            },
+            {
+              heading: "Stir-Fry Order",
+              icon: "fa-arrow-down-1-9",
+              lines: [
+                "Aromatics first (ginger, garlic).",
+                "Vegetables next, hardest ones first.",
+                "Protein once vegetables have a little color.",
+                "Sauce goes in last, off direct flame.",
+              ],
+            },
+            {
+              heading: "Achieving \u201cWok Hei\u201d at Home",
+              icon: "fa-fire",
+              lines: [
+                "Don't overcrowd the wok \u2014 cook in batches if needed.",
+                "Keep ingredients moving constantly.",
+                "A slight char on the edges is the goal, not a mistake.",
+                "Tilt the pan to let a flame briefly touch the food for extra smokiness.",
+              ],
+            },
+            {
+              heading: "Sauce & Thickening",
+              icon: "fa-droplet",
+              lines: [
+                "Mix cornstarch with cold water before adding \u2014 never dry.",
+                "Add the slurry gradually while the pan is still moving.",
+                "It thickens within seconds, so stop as soon as it coats the back of a spoon.",
+                "Too much slurry turns a sauce gluey instead of glossy.",
+              ],
+            },
+            {
+              heading: "Common Mistakes",
+              icon: "fa-triangle-exclamation",
+              lines: [
+                "Overcrowding the wok, which steams instead of sears.",
+                "Adding sauce too early and losing the char.",
+                "Not preheating long enough before the oil goes in.",
+                "Chopping unevenly, so some pieces overcook before others are done.",
+              ],
+            },
+          ],
+        },
+      ],
+      notes: {
+        staticNotes: [
+          "Cut everything uniformly \u2014 even sizes cook evenly.",
+          "Wok should smoke slightly before oil goes in.",
+          "Sauce goes in last, off direct flame.",
+          "Cornstarch slurry thickens fast \u2014 add gradually.",
+        ],
+      },
+    },
+
+    "Continental Cuisine": {
+      charts: {
+        spices: {
+          title: "Herbs & Aromatics",
+          icon: "fa-leaf",
+          items: [
+            {
+              name: "Thyme",
+              color: "#5a7247",
+              tip: "Pairs with almost everything \u2014 add early for slow dishes.",
+            },
+            {
+              name: "Rosemary",
+              color: "#3f5732",
+              tip: "Strong \u2014 use sparingly, great with roasted veg.",
+            },
+            {
+              name: "Bay Leaf",
+              color: "#6b7a3f",
+              tip: "Remove before serving \u2014 infuses but isn't eaten.",
+            },
+          ],
+        },
+        substitutions: {
+          title: "Substitutions",
+          icon: "fa-arrow-right-arrow-left",
+          items: [
+            { from: "Butter (in sauces)", to: "Plant-based butter or olive oil" },
+            { from: "Meat stock", to: "Vegetable or mushroom stock" },
+            { from: "Cream sauces", to: "Cashew or oat-based cream" },
+          ],
+        },
+      },
+      guides: [
+        {
+          id: "sauce-foundations",
+          title: "Sauce Foundations",
+          tagline: "The building blocks behind every great plate.",
+          pages: [
+            {
+              heading: "The Mother Sauces (Veg-Adapted)",
+              icon: "fa-flask",
+              lines: [
+                "B\u00e9chamel \u2014 milk-based, the creamy base.",
+                "Veloute \u2014 built on vegetable stock, not meat.",
+                "Tomato \u2014 simple, versatile, always useful.",
+                "Hollandaise \u2014 butter and egg yolk, whisked over gentle heat.",
+              ],
+            },
+            {
+              heading: "Roux Basics",
+              icon: "fa-bowl-food",
+              lines: [
+                "Equal parts butter and flour, cooked gently.",
+                "Cook out the raw flour taste before adding liquid.",
+                "Whisk constantly to avoid lumps.",
+                "A darker roux thickens less but adds more flavor.",
+              ],
+            },
+            {
+              heading: "Emulsions",
+              icon: "fa-droplet",
+              lines: [
+                "Add fat slowly to bind it smoothly.",
+                "Room-temperature ingredients emulsify more easily.",
+                "A splash of liquid can rescue a splitting sauce.",
+                "Whisk in one steady direction for the most stable result.",
+              ],
+            },
+            {
+              heading: "Reductions",
+              icon: "fa-fire-flame-simple",
+              lines: [
+                "Simmer gently \u2014 boiling too hard cooks off flavor unevenly.",
+                "A reduction is ready when it coats the back of a spoon.",
+                "Season at the end, once the liquid has concentrated.",
+                "Stock reduces faster than cream, so watch it closely.",
+              ],
+            },
+            {
+              heading: "Balancing Flavor",
+              icon: "fa-scale-balanced",
+              lines: [
+                "A sauce needs acid, fat, and salt to feel finished.",
+                "Taste before serving \u2014 seasoning shifts as sauce reduces.",
+                "A knob of cold butter at the end adds gloss and body.",
+                "Fresh herbs go in last, off the heat.",
+              ],
+            },
+            {
+              heading: "Fixing a Broken Sauce",
+              icon: "fa-wrench",
+              lines: [
+                "Remove from heat immediately.",
+                "Whisk in a spoonful of cold liquid.",
+                "Add back gradually, off heat, until smooth again.",
+                "A fresh egg yolk can also help re-bind an emulsion.",
+              ],
+            },
+          ],
+        },
+      ],
+      notes: {
+        staticNotes: [
+          "Deglaze the pan \u2014 don't waste the fond.",
+          "Taste and season at every stage, not just the end.",
+          "Rest roasted vegetables before serving.",
+          "Room-temp ingredients emulsify better.",
+        ],
+      },
+    },
+  },
+};
+
+function getResourceData(cuisine) {
+  const cuisineData = RESOURCE_LIBRARY.cuisines[cuisine] || null;
+  return {
+    guides: [
+      ...RESOURCE_LIBRARY.sharedGuides,
+      ...(cuisineData ? cuisineData.guides : []),
+    ],
+    charts: {
+      ...(cuisineData ? cuisineData.charts : {}),
+      conversions: RESOURCE_LIBRARY.sharedCharts.conversions,
+    },
+    notes: cuisineData ? cuisineData.notes : null,
+  };
+}
+
+function buildWaterScene() {
+  let bubbles = "";
+  for (let i = 0; i < 26; i++) {
+    const left = (Math.random() * 96 + 1).toFixed(1);
+    const top = (Math.random() * 94 + 1).toFixed(1);
+    const delay = (Math.random() * 8).toFixed(2);
+    const duration = (7 + Math.random() * 6).toFixed(2);
+    const size = (4 + Math.random() * 8).toFixed(1);
+    const drift = (Math.random() * 24 - 12).toFixed(0);
+    bubbles += `<span class="rl-bubble" style="left:${left}%; top:${top}%; width:${size}px; height:${size}px; animation-delay:${delay}s; animation-duration:${duration}s; --dx:${drift}px;"></span>`;
+  }
+  let sparkles = "";
+  for (let i = 0; i < 18; i++) {
+    const left = (Math.random() * 96 + 1).toFixed(1);
+    const top = (Math.random() * 96 + 1).toFixed(1);
+    const delay = (Math.random() * 3).toFixed(2);
+    const duration = (1.6 + Math.random() * 1.8).toFixed(2);
+    sparkles += `<span class="rl-sparkle" style="left:${left}%; top:${top}%; animation-delay:${delay}s; animation-duration:${duration}s;"></span>`;
+  }
+  return `
+    <div class="rl-water">
+      <div class="rl-caustic"></div>
+      <div class="rl-sparkle-field">${sparkles}</div>
+      <div class="rl-bubble-field">${bubbles}</div>
+      <div class="rl-wave-wrap">
+        <span class="rl-wave rl-wave-1"></span>
+        <span class="rl-wave rl-wave-2"></span>
+        <span class="rl-wave rl-wave-3"></span>
+      </div>
+    </div>`;
+}
+
+function buildSpiceChart(chart) {
+  const cards = chart.items
+    .map(
+      (it) => `
+      <div class="rl-spice-card" style="color:${it.color};">
+        <span class="rl-spice-drop" style="background:${it.color};"></span>
+        <div class="rl-spice-name">${it.name}</div>
+        <div class="rl-spice-bar"><span style="background-color:${it.color};"></span></div>
+        <div class="rl-spice-tip">${it.tip}</div>
+      </div>`,
+    )
+    .join("");
+  return `
+    <div class="rl-chart-card rl-chart-spice">
+      <div class="rl-chart-head"><i class="fa-solid ${chart.icon}"></i> ${chart.title}</div>
+      <div class="rl-spice-grid">${cards}</div>
+    </div>`;
+}
+
+function buildSubChart(chart) {
+  const rows = chart.items
+    .map(
+      (it) => `
+      <div class="rl-sub-row">
+        <span class="rl-sub-chip rl-sub-chip-from">${it.from}</span>
+        <span class="rl-sub-swap"><i class="fa-solid fa-arrow-right-arrow-left"></i></span>
+        <span class="rl-sub-chip rl-sub-chip-to">${it.to}</span>
+      </div>`,
+    )
+    .join("");
+  return `
+    <div class="rl-chart-card rl-chart-sub">
+      <div class="rl-chart-head"><i class="fa-solid ${chart.icon}"></i> ${chart.title}</div>
+      <div class="rl-sub-list">${rows}</div>
+    </div>`;
+}
+
+function pickConversionIcon(label) {
+  const l = label.toLowerCase();
+  if (l.includes("cup") || l.includes("tbsp") || l.includes("tsp") || l.includes("ml") || l === "1 l")
+    return "fa-mug-saucer";
+  if (l.includes("kg") || l.includes("lb") || l.includes("oz") || l.includes("g"))
+    return "fa-weight-scale";
+  if (l.includes("inch") || l.includes("cm")) return "fa-ruler";
+  if (l.includes("\u00b0") || l.includes("oven") || l.includes("gas"))
+    return "fa-temperature-half";
+  return "fa-circle-dot";
+}
+
+function buildConversionChart(chart) {
+  const cells = chart.items
+    .map(
+      (it) => `
+      <div class="rl-conv-cell">
+        <span class="rl-conv-icon"><i class="fa-solid ${pickConversionIcon(it.label)}"></i></span>
+        <span>
+          <span class="rl-conv-label">${it.label}</span>
+          <span class="rl-conv-value">${it.value}</span>
+        </span>
+      </div>`,
+    )
+    .join("");
+  return `
+    <div class="rl-chart-card rl-chart-conv">
+      <div class="rl-chart-head"><i class="fa-solid ${chart.icon}"></i> ${chart.title}</div>
+      <div class="rl-conv-ruler"></div>
+      <div class="rl-conv-grid">${cells}</div>
+    </div>`;
+}
+
+function buildReaderScene() {
+  let bubbles = "";
+  for (let i = 0; i < 10; i++) {
+    const left = (Math.random() * 96 + 1).toFixed(1);
+    const top = (Math.random() * 94 + 1).toFixed(1);
+    const delay = (Math.random() * 8).toFixed(2);
+    const duration = (7 + Math.random() * 6).toFixed(2);
+    const size = (3 + Math.random() * 6).toFixed(1);
+    const drift = (Math.random() * 18 - 9).toFixed(0);
+    bubbles += `<span class="rl-bubble" style="left:${left}%; top:${top}%; width:${size}px; height:${size}px; animation-delay:${delay}s; animation-duration:${duration}s; --dx:${drift}px;"></span>`;
+  }
+  let sparkles = "";
+  for (let i = 0; i < 6; i++) {
+    const left = (Math.random() * 96 + 1).toFixed(1);
+    const top = (Math.random() * 96 + 1).toFixed(1);
+    const delay = (Math.random() * 3).toFixed(2);
+    const duration = (1.6 + Math.random() * 1.8).toFixed(2);
+    sparkles += `<span class="rl-sparkle" style="left:${left}%; top:${top}%; animation-delay:${delay}s; animation-duration:${duration}s;"></span>`;
+  }
+  let shells = "";
+  for (let i = 0; i < 4; i++) {
+    const left = (Math.random() * 88 + 4).toFixed(1);
+    const top = (Math.random() * 88 + 4).toFixed(1);
+    const delay = (Math.random() * 6).toFixed(2);
+    const duration = (9 + Math.random() * 5).toFixed(2);
+    const size = (12 + Math.random() * 8).toFixed(0);
+    const sx = (Math.random() * 16 - 8).toFixed(0);
+    const srot = (Math.random() * 16 - 8).toFixed(0);
+    shells += `<span class="rl-shell" style="left:${left}%; top:${top}%; font-size:${size}px; animation-delay:${delay}s; animation-duration:${duration}s; --sx:${sx}px; --srot:${srot}deg;">\ud83d\udc1a</span>`;
+  }
+  return `
+    <div class="rl-bubble-field">${bubbles}</div>
+    <div class="rl-sparkle-field">${sparkles}</div>
+    <div class="rl-shell-field">${shells}</div>`;
+}
+
+let RL_GUIDES_CACHE = [];
+let RL_READER_STATE = { guideIdx: 0, pageIdx: 0 };
+
+function buildGuidesRow(guides) {
+  RL_GUIDES_CACHE = guides;
+  const covers = [
+    "rl-cover-teal",
+    "rl-cover-coral",
+    "rl-cover-mint",
+    "rl-cover-gold",
+    "rl-cover-royal",
+  ];
+  const items = guides
+    .map((g, idx) => {
+      const gid = `rlGuide${idx}`;
+      const coverClass = covers[idx % covers.length];
+      return `
+        <div class="rl-book" id="${gid}">
+          <button class="rl-book-cover ${coverClass}" onclick="openGuideReader(${idx})">
+            <span class="rl-book-spine"></span>
+            <span class="rl-book-ribbon"><i class="fa-solid fa-bookmark"></i></span>
+            <i class="fa-solid fa-book-open rl-book-icon"></i>
+            <span class="rl-book-title">${g.title}</span>
+            <span class="rl-book-tagline">${g.tagline}</span>
+            <span class="rl-book-meta"><i class="fa-solid fa-layer-group"></i> ${g.pages.length} pages</span>
+            <span class="rl-book-hint"><i class="fa-solid fa-hand-pointer"></i> Tap to open</span>
+          </button>
+        </div>`;
+    })
+    .join("");
+
+  return `
+    <div class="rl-row-label">
+      <span class="rl-eyebrow">Guides</span>
+      <span class="rl-sub-label">Short reads to sharpen your basics \u2014 tap a cover to open it</span>
+    </div>
+    <div class="rl-shelf">${items}</div>
+    <div class="rl-reader-overlay" id="rlReaderOverlay" onclick="if(event.target===this) closeGuideReader()">
+      <div class="rl-reader-book" id="rlReaderBook">
+        <div class="rl-reader-scene">${buildReaderScene()}</div>
+        <button class="rl-reader-close" onclick="closeGuideReader()"><i class="fa-solid fa-xmark"></i></button>
+        <div class="rl-reader-ribbon"></div>
+        <div class="rl-reader-page" id="rlReaderPage"></div>
+        <div class="rl-reader-nav">
+          <button id="rlPrevBtn" data-skip-click-sound onclick="turnGuidePage(-1)"><i class="fa-solid fa-caret-left"></i> Prev</button>
+          <span class="rl-reader-footer" id="rlReaderFooter"></span>
+          <button id="rlNextBtn" data-skip-click-sound onclick="turnGuidePage(1)">Next <i class="fa-solid fa-caret-right"></i></button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function openGuideReader(idx) {
+  const guide = RL_GUIDES_CACHE[idx];
+  if (!guide) return;
+  RL_READER_STATE = { guideIdx: idx, pageIdx: 0 };
+  renderGuidePage();
+  if (typeof pushActivity === "function") {
+    pushActivity("guide", `Opened "${guide.title}"`);
+  }
+  const cover = document.getElementById(`rlGuide${idx}`);
+  if (cover) cover.classList.add("open");
+  const overlay = document.getElementById("rlReaderOverlay");
+  const book = document.getElementById("rlReaderBook");
+  if (!overlay || !book) return;
+  overlay.classList.add("show");
+  requestAnimationFrame(() => {
+    setTimeout(() => book.classList.add("open"), 30);
+  });
+}
+
+function closeGuideReader() {
+  const overlay = document.getElementById("rlReaderOverlay");
+  const book = document.getElementById("rlReaderBook");
+  const cover = document.getElementById(`rlGuide${RL_READER_STATE.guideIdx}`);
+  if (cover) cover.classList.remove("open");
+  if (!overlay || !book) return;
+  book.classList.remove("open");
+  setTimeout(() => overlay.classList.remove("show"), 350);
+}
+
+function renderGuidePage() {
+  const guide = RL_GUIDES_CACHE[RL_READER_STATE.guideIdx];
+  if (!guide) return;
+  const totalPages = guide.pages.length + 1; // title page + one chapter per page
+  const idx = RL_READER_STATE.pageIdx;
+  const pageEl = document.getElementById("rlReaderPage");
+  const footer = document.getElementById("rlReaderFooter");
+  const prevBtn = document.getElementById("rlPrevBtn");
+  const nextBtn = document.getElementById("rlNextBtn");
+  if (!pageEl) return;
+
+  const wrapWords = (text) =>
+    text
+      .split(" ")
+      .map((w) => `<span class="rl-word">${w}</span>`)
+      .join(" ");
+
+  let html;
+  if (idx === 0) {
+    html = `
+      <div class="rl-reader-title">${wrapWords(guide.title)}</div>
+      <div class="rl-reader-tagline">${wrapWords(guide.tagline)}</div>
+      <div class="rl-reader-open-hint"><i class="fa-solid fa-book-open"></i> ${guide.pages.length} chapters</div>`;
+  } else {
+    const p = guide.pages[idx - 1];
+    html = `
+      <div class="rl-reader-chapter-num">Chapter ${idx}</div>
+      <div class="rl-reader-heading"><i class="fa-solid ${p.icon || "fa-book"}"></i> ${wrapWords(p.heading)}</div>
+      <ul class="rl-reader-lines">${p.lines.map((l) => `<li>${wrapWords(l)}</li>`).join("")}</ul>`;
+  }
+  pageEl.innerHTML = html;
+  if (footer) footer.textContent = `Page ${idx + 1} of ${totalPages}`;
+  if (prevBtn) prevBtn.disabled = idx === 0;
+  if (nextBtn) nextBtn.disabled = idx === totalPages - 1;
+}
+
+function turnGuidePage(delta) {
+  const guide = RL_GUIDES_CACHE[RL_READER_STATE.guideIdx];
+  if (!guide) return;
+  const totalPages = guide.pages.length + 1;
+  const newIdx = RL_READER_STATE.pageIdx + delta;
+  if (newIdx < 0 || newIdx >= totalPages) return;
+  const pageEl = document.getElementById("rlReaderPage");
+  if (!pageEl) return;
+  playRcaSound("transition");
+  /* Give the flip sound a brief head start so it's actually audible
+     before the page visibly turns — audio.play() has real startup
+     lag, while the DOM change is instant, so without this gap the
+     visual flip lands before the sound does. */
+  setTimeout(() => {
+    pageEl.classList.add(delta > 0 ? "turning-next" : "turning-prev");
+    setTimeout(() => {
+      RL_READER_STATE.pageIdx = newIdx;
+      renderGuidePage();
+      pageEl.classList.remove("turning-next", "turning-prev");
+    }, 220);
+  }, 90);
+}
+
+function buildNotesCard(notes, cuisine) {
+  if (!notes) return "";
+  return `
+    <div class="rl-row-label">
+      <span class="rl-eyebrow">My Notes</span>
+      <span class="rl-sub-label">Your personal cheat sheet \u2014 updated with your progress</span>
+    </div>
+    <div class="rl-notes-card">
+      <div class="rl-notes-glow"></div>
+      <div class="rl-notes-top">
+        <div class="rl-notes-icon"><i class="fa-solid fa-scroll"></i></div>
+        <div>
+          <div class="rl-notes-head">Your Notes \u2014 ${cuisine}</div>
+          <div class="rl-notes-preview">A personal cheat sheet, generated just for you.</div>
+        </div>
+      </div>
+      <div class="rl-notes-chips">
+        <span class="rl-notes-chip"><i class="fa-solid fa-pen-to-square"></i> Quiz Scores</span>
+        <span class="rl-notes-chip"><i class="fa-solid fa-medal"></i> Badges</span>
+        <span class="rl-notes-chip"><i class="fa-solid fa-fire"></i> Streak</span>
+      </div>
+      <button class="rl-notes-btn" id="rlNotesBtn" onclick="generateMyNotes()">
+        <i class="fa-solid fa-droplet rl-notes-sprout"></i>
+        <span class="rl-notes-btn-label">Generate My Notes</span>
+      </button>
+    </div>`;
+}
+
+function generateMyNotes() {
+  const btn = document.getElementById("rlNotesBtn");
+  const label = btn ? btn.querySelector(".rl-notes-btn-label") : null;
+  if (btn) {
+    btn.classList.add("growing");
+    btn.disabled = true;
+    if (label) label.textContent = "Growing your notes\u2026";
+  }
+
+  setTimeout(() => {
+    try {
+      const cu = JSON.parse(localStorage.getItem("currentUser") || "{}");
+      const scopeKey = getUserScopeKey();
+      const enrollment = cu.enrollment || {};
+      const cuisine = enrollment.cuisine || "";
+      const data = getResourceData(cuisine);
+
+      const scores = JSON.parse(
+        localStorage.getItem("quizScores_" + scopeKey) || "{}",
+      );
+      const badges = JSON.parse(
+        localStorage.getItem("quizBadges_" + scopeKey) || "{}",
+      );
+      const dates = recordTodayActivity(scopeKey);
+      const stats = computeStreakStats(dates);
+
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ unit: "pt", format: "a5" });
+
+      let y = 46;
+      pdf.setFont("times", "bold");
+      pdf.setFontSize(18);
+      pdf.text("My Notes \u2014 " + cuisine, 40, y);
+      y += 22;
+      pdf.setFont("times", "normal");
+      pdf.setFontSize(10);
+      pdf.setTextColor(120);
+      pdf.text(
+        "Royal Culinary Academy \u00b7 " + new Date().toLocaleDateString(),
+        40,
+        y,
+      );
+      y += 28;
+
+      pdf.setTextColor(20);
+      pdf.setFont("times", "bold");
+      pdf.setFontSize(13);
+      pdf.text("Essentials", 40, y);
+      y += 18;
+      pdf.setFont("times", "normal");
+      pdf.setFontSize(10.5);
+      (data.notes ? data.notes.staticNotes : []).forEach((line) => {
+        const wrapped = pdf.splitTextToSize("\u2022 " + line, 370);
+        pdf.text(wrapped, 44, y);
+        y += wrapped.length * 14;
+      });
+
+      y += 12;
+      pdf.setFont("times", "bold");
+      pdf.setFontSize(13);
+      pdf.text("Your Progress", 40, y);
+      y += 18;
+      pdf.setFont("times", "normal");
+      pdf.setFontSize(10.5);
+
+      ["quiz1", "quiz2", "quiz3"].forEach((k, idx) => {
+        const score = scores[k];
+        const line =
+          score !== undefined
+            ? `Quiz ${idx + 1}: ${score}% ${score >= 60 ? "(Passed)" : "(Needs review)"}`
+            : `Quiz ${idx + 1}: Not attempted yet`;
+        pdf.text("\u2022 " + line, 44, y);
+        y += 16;
+      });
+
+      const badgeCount = Object.keys(badges).filter((k) => badges[k]).length;
+      pdf.text("\u2022 Badges earned: " + badgeCount, 44, y);
+      y += 16;
+      pdf.text(
+        `\u2022 Current streak: ${stats.current} day${stats.current === 1 ? "" : "s"}`,
+        44,
+        y,
+      );
+      y += 16;
+      pdf.text(
+        `\u2022 Longest streak: ${stats.longest} day${stats.longest === 1 ? "" : "s"}`,
+        44,
+        y,
+      );
+
+      pdf.save("RCA_MyNotes_" + cuisine.replace(" Cuisine", "") + ".pdf");
+      if (typeof pushActivity === "function") {
+        pushActivity("notes", "Generated your personal notes");
+      }
+    } catch (e) {
+      console.error("My Notes generation failed", e);
+    }
+    if (btn) {
+      btn.classList.remove("growing");
+      btn.disabled = false;
+      if (label) label.textContent = "Generate My Notes";
+    }
+  }, 550);
+}
+
+function loadResourcesSection() {
+  const cu = JSON.parse(localStorage.getItem("currentUser") || "{}");
+  const wrap = document.getElementById("resourcesWrap");
+  if (!wrap) return;
+
+  const enrollment = cu.enrollment || {};
+  const cuisine = enrollment.cuisine || "";
+
+  if (!cuisine) {
+    wrap.innerHTML = `
+      <div class="no-course">
+        <i class="fa-solid fa-book-open"></i>
+        <h3>No Resources Yet</h3>
+        <p>Enroll in a course to unlock guides, charts, and personalized notes.</p>
+      </div>`;
+    return;
+  }
+
+  const data = getResourceData(cuisine);
+  const water = buildWaterScene();
+
+  const chartCards = [
+    data.charts.spices ? buildSpiceChart(data.charts.spices) : "",
+    data.charts.substitutions ? buildSubChart(data.charts.substitutions) : "",
+    buildConversionChart(data.charts.conversions),
+  ].join("");
+
+  wrap.innerHTML = `
+    <div class="rl-scene">
+      ${water}
+      <div class="rl-content">
+        ${buildGuidesRow(data.guides)}
+
+        <div class="rl-row-label rl-row-label-spaced">
+          <span class="rl-eyebrow">Charts</span>
+          <span class="rl-sub-label">Quick reference while you cook</span>
+        </div>
+        <div class="rl-chart-row">${chartCards}</div>
+
+        <div class="rl-notes-section">
+          ${buildNotesCard(data.notes, cuisine)}
+        </div>
+      </div>
+    </div>`;
 }
 
 function updateNotifBadgeCount(count) {
@@ -2228,4 +3580,228 @@ function updateAssessmentBadgeCount(cu, scopeKey) {
   });
   navBadge.textContent = String(pendingCount);
   navBadge.style.display = pendingCount > 0 ? "" : "none";
+}
+/* ============================================================
+   SECTION 14: RECENT ACTIVITY — "The Logbook"
+   Tracks three things nowhere else on the dashboard shows:
+   time-on-page (session length), guides opened, and notes
+   generated. Real entries only, starting from today forward —
+   nothing is backfilled or fake.
+============================================================ */
+
+function getActivityFeed(scopeKey) {
+  return JSON.parse(localStorage.getItem("activityFeed_" + scopeKey) || "[]");
+}
+
+function saveActivityFeed(scopeKey, feed) {
+  const trimmed = feed.slice(-200); // keep the log from growing forever
+  localStorage.setItem("activityFeed_" + scopeKey, JSON.stringify(trimmed));
+}
+
+function pushActivity(type, text) {
+  const scopeKey = getUserScopeKey();
+  const feed = getActivityFeed(scopeKey);
+  feed.push({
+    id: type + "-" + Date.now(),
+    type,
+    text,
+    timestamp: Date.now(),
+  });
+  saveActivityFeed(scopeKey, feed);
+  if (document.getElementById("activityWrap")) loadActivitySection();
+}
+
+let RL_SESSION_START = Date.now();
+let RL_SESSION_SECONDS = 0;
+let RL_SESSION_ENTRY_ID = null;
+
+function startSessionTracking() {
+  RL_SESSION_START = Date.now();
+  RL_SESSION_SECONDS = 0;
+  RL_SESSION_ENTRY_ID = null;
+
+  setInterval(() => {
+    if (document.visibilityState === "visible") {
+      RL_SESSION_SECONDS += 5;
+    }
+  }, 5000);
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") saveSessionActivity();
+  });
+  window.addEventListener("beforeunload", saveSessionActivity);
+
+  // periodic checkpoint so a long session isn't lost if the tab
+  // is closed without a clean visibilitychange/beforeunload firing
+  setInterval(saveSessionActivity, 5 * 60 * 1000);
+}
+
+function saveSessionActivity() {
+  const minutes = Math.round(RL_SESSION_SECONDS / 60);
+  if (minutes < 1) return;
+
+  const scopeKey = getUserScopeKey();
+  const feed = getActivityFeed(scopeKey);
+  const text = `Studied for ${minutes} minute${minutes === 1 ? "" : "s"}`;
+
+  if (RL_SESSION_ENTRY_ID) {
+    const entry = feed.find((e) => e.id === RL_SESSION_ENTRY_ID);
+    if (entry) {
+      entry.text = text;
+      entry.minutes = minutes;
+    } else {
+      feed.push({
+        id: RL_SESSION_ENTRY_ID,
+        type: "session",
+        text,
+        minutes,
+        timestamp: RL_SESSION_START,
+      });
+    }
+  } else {
+    RL_SESSION_ENTRY_ID = "session-" + RL_SESSION_START;
+    feed.push({
+      id: RL_SESSION_ENTRY_ID,
+      type: "session",
+      text,
+      minutes,
+      timestamp: RL_SESSION_START,
+    });
+  }
+  saveActivityFeed(scopeKey, feed);
+  if (document.getElementById("activityWrap")) loadActivitySection();
+}
+
+function relativeTime(ts) {
+  const diffMs = Date.now() - ts;
+  const min = Math.floor(diffMs / 60000);
+  if (min < 1) return "Just now";
+  if (min < 60) return `${min} min ago`;
+  const hrs = Math.floor(min / 60);
+  if (hrs < 24) return `${hrs} hr${hrs === 1 ? "" : "s"} ago`;
+  const days = Math.floor(hrs / 24);
+  return `${days} day${days === 1 ? "" : "s"} ago`;
+}
+
+function buildLogbookScene() {
+  let smoke = "";
+  for (let i = 0; i < 3; i++) {
+    const left = (20 + Math.random() * 60).toFixed(1);
+    const delay = (Math.random() * 8).toFixed(2);
+    const duration = (10 + Math.random() * 6).toFixed(2);
+    const w = (28 + Math.random() * 18).toFixed(0);
+    smoke += `<span class="al-smoke" style="left:${left}%; width:${w}px; height:${w * 3}px; animation-delay:${delay}s; animation-duration:${duration}s;"></span>`;
+  }
+  let dust = "";
+  for (let i = 0; i < 14; i++) {
+    const left = (Math.random() * 96 + 1).toFixed(1);
+    const top = (Math.random() * 90 + 3).toFixed(1);
+    const delay = (Math.random() * 6).toFixed(2);
+    const duration = (5 + Math.random() * 4).toFixed(2);
+    dust += `<span class="al-dust" style="left:${left}%; top:${top}%; animation-delay:${delay}s; animation-duration:${duration}s;"></span>`;
+  }
+  return `
+    <div class="al-sky">
+      <div class="al-glow"></div>
+      <div class="al-dust-field">${dust}</div>
+      <div class="al-smoke-field">${smoke}</div>
+    </div>`;
+}
+
+function loadActivitySection() {
+  const wrap = document.getElementById("activityWrap");
+  if (!wrap) return;
+
+  const scopeKey = getUserScopeKey();
+  const feed = getActivityFeed(scopeKey)
+    .slice()
+    .sort((a, b) => b.timestamp - a.timestamp);
+  const scene = buildLogbookScene();
+
+  if (!feed.length) {
+    wrap.innerHTML = `
+      <div class="al-scene">
+        ${scene}
+        <div class="al-content">
+          <div class="no-course">
+            <i class="fa-solid fa-feather-pointed"></i>
+            <h3>The Ledger Is Empty</h3>
+            <p>Come back after your first session \u2014 your study time, guides opened, and notes generated will be recorded here.</p>
+          </div>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const todayKey = formatDateKey(new Date());
+  const yestKey = formatDateKey(new Date(Date.now() - 86400000));
+  const weekAgo = Date.now() - 7 * 86400000;
+
+  let todayMinutes = 0;
+  let weekSessions = 0;
+  feed.forEach((e) => {
+    if (e.type === "session") {
+      if (formatDateKey(new Date(e.timestamp)) === todayKey) {
+        todayMinutes += e.minutes || 0;
+      }
+      if (e.timestamp >= weekAgo) weekSessions++;
+    }
+  });
+
+  const groups = { Today: [], Yesterday: [], "Earlier This Week": [], Earlier: [] };
+  feed.forEach((e) => {
+    const dKey = formatDateKey(new Date(e.timestamp));
+    if (dKey === todayKey) groups.Today.push(e);
+    else if (dKey === yestKey) groups.Yesterday.push(e);
+    else if (e.timestamp >= weekAgo) groups["Earlier This Week"].push(e);
+    else groups.Earlier.push(e);
+  });
+
+  const ICONS = {
+    session: "fa-hourglass-half",
+    guide: "fa-book-open",
+    notes: "fa-feather-pointed",
+  };
+
+  const buildGroup = (label, items) => {
+    if (!items.length) return "";
+    const rows = items
+      .map(
+        (e) => `
+        <div class="al-entry">
+          <span class="al-entry-icon"><i class="fa-solid ${ICONS[e.type] || "fa-scroll"}"></i></span>
+          <span class="al-entry-text">${e.text}</span>
+          <span class="al-entry-time">${relativeTime(e.timestamp)}</span>
+        </div>`,
+      )
+      .join("");
+    return `
+      <div class="al-day-group">
+        <div class="al-day-label"><span>${label}</span></div>
+        <div class="al-day-entries">${rows}</div>
+      </div>`;
+  };
+
+  const groupsHtml = Object.entries(groups)
+    .map(([label, items]) => buildGroup(label, items))
+    .join("");
+
+  wrap.innerHTML = `
+    <div class="al-scene">
+      ${scene}
+      <div class="al-content">
+        <div class="al-stat-strip">
+          <div class="al-stat">
+            <span class="al-stat-value">${todayMinutes}</span>
+            <span class="al-stat-label">Minutes Today</span>
+          </div>
+          <div class="al-stat-divider"></div>
+          <div class="al-stat">
+            <span class="al-stat-value">${weekSessions}</span>
+            <span class="al-stat-label">Sessions This Week</span>
+          </div>
+        </div>
+        <div class="al-timeline">${groupsHtml}</div>
+      </div>
+    </div>`;
 }

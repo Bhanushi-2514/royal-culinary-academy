@@ -45,11 +45,17 @@ const RCA_SOUND = (function () {
     achievement: BASE + "achievement-unlock.mp3",
     transition: BASE + "page-transition.mp3",
     loginSuccess: BASE + "login-sucess.mp3",
+    /* Section 11 — Learning Streak calendar open/close.
+       Replace these two filenames with whatever you drop into
+       assets/audio/ once you share them. */
+    rainOpen: BASE + "rain-open.mp3",
+    sandClose: BASE + "sand-close.mp3",
+    windWoosh: BASE + "wind-woosh.mp3",
   };
 
   /* ── Default volumes (0 to 1) matching your spec ── */
   const VOLUMES = {
-    quizMusic: 0.90,
+    quizMusic: 0.9,
     modalAmbient: 0.15,
     success: 0.3,
     click: 0.12,
@@ -60,6 +66,9 @@ const RCA_SOUND = (function () {
     achievement: 0.35,
     transition: 0.15,
     loginSuccess: 0.25,
+    rainOpen: 0.22,
+    sandClose: 0.55,
+    windWoosh: 0.3,
   };
 
   /* ── State ── */
@@ -87,6 +96,29 @@ const RCA_SOUND = (function () {
       }
       pool[key] = audio;
     });
+
+    /* Warm up short one-shot sounds so the very first real play() has
+       no decode/startup lag — browsers keep the decoded audio cached
+       after this primer, even though the primer itself is silent. */
+    ["click", "transition", "notification", "correct", "wrong", "success"].forEach(
+      (key) => {
+        const audio = pool[key];
+        if (!audio) return;
+        audio.muted = true;
+        const p = audio.play();
+        if (p && p.then) {
+          p.then(() => {
+            audio.pause();
+            audio.currentTime = 0;
+            audio.muted = false;
+          }).catch(() => {
+            audio.muted = false;
+          });
+        } else {
+          audio.muted = false;
+        }
+      },
+    );
   }
 
   /* ── Play a sound ── */
@@ -97,8 +129,10 @@ const RCA_SOUND = (function () {
     if (!audio) return;
     try {
       audio.currentTime = 0;
-      audio.play().catch(() => {}); // ignore autoplay block
-    } catch (e) {}
+    } catch (e) {
+      /* not buffered enough to seek yet — fine, play() below still works */
+    }
+    audio.play().catch(() => {}); // ignore autoplay block
   }
 
   /* ── Stop a sound ── */
@@ -159,9 +193,12 @@ const RCA_SOUND = (function () {
       });
     } else {
       /* Resume any looping ambience that should still be playing */
-      if (quizMusicActive) pool.quizMusic && pool.quizMusic.play().catch(() => {});
-      if (modalAmbientActive) pool.modalAmbient && pool.modalAmbient.play().catch(() => {});
-      if (timerWarningPlaying) pool.timerWarning && pool.timerWarning.play().catch(() => {});
+      if (quizMusicActive)
+        pool.quizMusic && pool.quizMusic.play().catch(() => {});
+      if (modalAmbientActive)
+        pool.modalAmbient && pool.modalAmbient.play().catch(() => {});
+      if (timerWarningPlaying)
+        pool.timerWarning && pool.timerWarning.play().catch(() => {});
     }
     updateMuteBtn();
     return muted;
@@ -570,7 +607,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const el = e.target.closest(
           "button, a, .nav-tile, .sidebar-link, .option-item",
         );
-        if (el && el.id !== "rcaSoundToggle") RCA_SOUND.click();
+        if (el && el.id !== "rcaSoundToggle" && !el.closest("[data-skip-click-sound]")) RCA_SOUND.click();
       },
       true,
     );

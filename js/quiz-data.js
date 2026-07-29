@@ -1224,3 +1224,5 @@ const QUIZ_BANK = {
 function getQuizBank(cuisine) {
   return QUIZ_BANK[cuisine] || QUIZ_BANK["Continental Cuisine"];
 }
+
+module.exports = { QUIZ_BANK, getQuizBank };
